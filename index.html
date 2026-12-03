@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Transit and Extreme Weather · Group 7</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Plotly: the charting library for the interactive charts -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+  <!-- 1. HERO: state the main claim before anyone touches a control -->
+  <header class="hero">
+    <p class="label">GROUP 7 · DASHBOARD PROJECT</p>
+    <h1>Urban Transit and Extreme Weather</h1>
+    <p class="claim">Since COVID, extreme heat costs NYC and Chicago about <strong>3%</strong> of weekday riders. Before COVID it cost almost nothing.</p>
+    <p class="sub">Weekday subway, 'L' and bus ridership in NYC and Chicago, 2017–2025 · Hannah Alexander · Shruti Chouhan · Daniel Grasmeder</p>
+  </header>
+
+  <main>
+    <!-- 2. INTERACTIVE CHART: system comparison -->
+    <section class="card">
+      <h2>How much does each system lose on extreme-weather days?</h2>
+      <p class="note">Change in ridership vs. a normal weekday (same weekday, month and year). Hatched/faded = fewer than 5 days.</p>
+      <label for="event">Weather type:</label>
+      <select id="event">
+        <option>Extreme heat</option>
+        <option>Snow ≥2 in</option>
+        <option>Heavy snow ≥4 in</option>
+        <option>Heavy rain ≥1 in</option>
+      </select>
+      <div id="systemChart" class="chart"></div>
+      <p class="caveat">Snow drops may partly reflect service cuts, not only riders staying home.</p>
+    </section>
+
+    <!-- 3. STATIC CHARTS: add your PNGs from figures/ -->
+    <section class="card">
+      <h2>NYC boroughs and Chicago sides</h2>
+      <img src="figures/P4_areas_nyc_chicago.png" alt="Ridership change on extreme-weather weekdays by NYC borough and Chicago side">
+    </section>
+
+    <section class="card">
+      <h2>Ridership recovery since 2019</h2>
+      <img src="figures/P2_recovery_trend.png" alt="Weekday ridership relative to 2019 for NYC subway, Chicago rail and Chicago bus">
+    </section>
+
+    <!-- 4. DATA & LIMITATIONS -->
+    <section class="card">
+      <h2>Data and limitations</h2>
+      <ul>
+        <li><strong>MTA</strong> subway hourly entries (NY Open Data) · <strong>CTA</strong> bus/rail and 'L' station entries (Chicago Data Portal) · <strong>NOAA</strong> GHCN-Daily weather</li>
+        <li>We can't tell service cuts apart from riders staying home.</li>
+        <li>Heavy snow is rare: only a handful of post-COVID snow weekdays in NYC.</li>
+      </ul>
+      <p><a href="Group7_Step0_Clean_Join_Explore.ipynb">See the full cleaning notebook</a></p>
+    </section>
+  </main>
+
+  <footer>Group 7 · Information Visualization · 2026</footer>
+  <script src="js/charts.js"></script>
+</body>
+</html>

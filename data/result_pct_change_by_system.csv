@@ -1,0 +1,25 @@
+event,group,period,n_days,mean_pct,reliable
+Extreme heat,NYC subway,pre_covid,19,-0.7790790122967666,True
+Extreme heat,NYC subway,post_covid,27,-3.014448032619558,True
+Extreme heat,Chicago rail,pre_covid,12,0.7775808295784561,True
+Extreme heat,Chicago rail,post_covid,21,-3.275157880668449,True
+Extreme heat,Chicago bus,pre_covid,12,0.052252707684732926,True
+Extreme heat,Chicago bus,post_covid,21,-1.873782943962593,True
+Snow ≥2 in,NYC subway,pre_covid,9,-32.670693233502426,True
+Snow ≥2 in,NYC subway,post_covid,2,-27.956243371800642,False
+Snow ≥2 in,Chicago rail,pre_covid,9,-6.873271034128932,True
+Snow ≥2 in,Chicago rail,post_covid,13,-6.0308207770098035,True
+Snow ≥2 in,Chicago bus,pre_covid,9,-12.221589038656068,True
+Snow ≥2 in,Chicago bus,post_covid,13,-9.513572386642055,True
+Heavy snow ≥4 in,NYC subway,pre_covid,6,-40.07821597390204,True
+Heavy snow ≥4 in,NYC subway,post_covid,1,-18.67153601788455,False
+Heavy snow ≥4 in,Chicago rail,pre_covid,3,-15.694855264019004,False
+Heavy snow ≥4 in,Chicago rail,post_covid,2,-26.17929766438415,False
+Heavy snow ≥4 in,Chicago bus,pre_covid,3,-22.554985555166468,False
+Heavy snow ≥4 in,Chicago bus,post_covid,2,-31.189169378112844,False
+Heavy rain ≥1 in,NYC subway,pre_covid,30,-10.275174603868695,True
+Heavy rain ≥1 in,NYC subway,post_covid,27,-6.40928871486082,True
+Heavy rain ≥1 in,Chicago rail,pre_covid,23,-3.297112898770919,True
+Heavy rain ≥1 in,Chicago rail,post_covid,14,-5.8468253593686415,True
+Heavy rain ≥1 in,Chicago bus,pre_covid,23,-5.703435125966327,True
+Heavy rain ≥1 in,Chicago bus,post_covid,14,-7.339813427915094,True
