@@ -1,0 +1,73 @@
+event,area,period,n_days,mean_pct
+Extreme cold,Bronx,pre_covid,5,-9.2
+Extreme cold,Bronx,post_covid,4,-4.7
+Extreme cold,Brooklyn,pre_covid,5,-7.5
+Extreme cold,Brooklyn,post_covid,4,-4.3
+Extreme cold,Central (Loop),pre_covid,7,-29.3
+Extreme cold,Central (Loop),post_covid,7,-22.4
+Extreme cold,North Side,pre_covid,7,-30.7
+Extreme cold,North Side,post_covid,7,-23.1
+Extreme cold,South Side,pre_covid,7,-32.7
+Extreme cold,South Side,post_covid,7,-24.5
+Extreme cold,West Side,pre_covid,7,-32.0
+Extreme cold,West Side,post_covid,7,-24.1
+Extreme cold,Manhattan,pre_covid,5,-5.0
+Extreme cold,Manhattan,post_covid,4,-3.4
+Extreme cold,Queens,pre_covid,5,-7.9
+Extreme cold,Queens,post_covid,4,-5.5
+Extreme cold,Staten Is.,pre_covid,5,-10.4
+Extreme cold,Staten Is.,post_covid,4,-7.9
+Extreme heat,Bronx,pre_covid,19,-0.4
+Extreme heat,Bronx,post_covid,27,-3.8
+Extreme heat,Brooklyn,pre_covid,19,-0.4
+Extreme heat,Brooklyn,post_covid,27,-3.4
+Extreme heat,Central (Loop),pre_covid,12,1.7
+Extreme heat,Central (Loop),post_covid,21,-3.1
+Extreme heat,North Side,pre_covid,12,1.1
+Extreme heat,North Side,post_covid,21,-3.3
+Extreme heat,South Side,pre_covid,12,-0.5
+Extreme heat,South Side,post_covid,21,-2.7
+Extreme heat,West Side,pre_covid,12,0.6
+Extreme heat,West Side,post_covid,21,-2.3
+Extreme heat,Manhattan,pre_covid,19,-1.2
+Extreme heat,Manhattan,post_covid,27,-2.8
+Extreme heat,Queens,pre_covid,19,-0.1
+Extreme heat,Queens,post_covid,27,-2.8
+Extreme heat,Staten Is.,pre_covid,19,-1.5
+Extreme heat,Staten Is.,post_covid,27,-5.0
+Heavy rain ≥1 in,Bronx,pre_covid,23,-8.7
+Heavy rain ≥1 in,Bronx,post_covid,29,-5.9
+Heavy rain ≥1 in,Brooklyn,pre_covid,27,-10.0
+Heavy rain ≥1 in,Brooklyn,post_covid,25,-6.6
+Heavy rain ≥1 in,Central (Loop),pre_covid,21,-2.9
+Heavy rain ≥1 in,Central (Loop),post_covid,22,-6.0
+Heavy rain ≥1 in,North Side,pre_covid,23,-3.6
+Heavy rain ≥1 in,North Side,post_covid,14,-6.3
+Heavy rain ≥1 in,South Side,pre_covid,21,-5.7
+Heavy rain ≥1 in,South Side,post_covid,22,-7.5
+Heavy rain ≥1 in,West Side,pre_covid,21,-4.5
+Heavy rain ≥1 in,West Side,post_covid,22,-6.4
+Heavy rain ≥1 in,Manhattan,pre_covid,27,-7.8
+Heavy rain ≥1 in,Manhattan,post_covid,25,-4.7
+Heavy rain ≥1 in,Queens,pre_covid,24,-8.7
+Heavy rain ≥1 in,Queens,post_covid,20,-5.8
+Heavy rain ≥1 in,Staten Is.,pre_covid,27,-9.5
+Heavy rain ≥1 in,Staten Is.,post_covid,25,-6.2
+Snow ≥2 in,Bronx,pre_covid,9,-35.0
+Snow ≥2 in,Bronx,post_covid,2,-28.4
+Snow ≥2 in,Brooklyn,pre_covid,9,-34.2
+Snow ≥2 in,Brooklyn,post_covid,2,-26.5
+Snow ≥2 in,Central (Loop),pre_covid,9,-6.2
+Snow ≥2 in,Central (Loop),post_covid,13,-6.6
+Snow ≥2 in,North Side,pre_covid,9,-5.8
+Snow ≥2 in,North Side,post_covid,13,-5.8
+Snow ≥2 in,South Side,pre_covid,9,-10.6
+Snow ≥2 in,South Side,post_covid,13,-7.6
+Snow ≥2 in,West Side,pre_covid,9,-7.7
+Snow ≥2 in,West Side,post_covid,13,-6.2
+Snow ≥2 in,Manhattan,pre_covid,9,-31.3
+Snow ≥2 in,Manhattan,post_covid,2,-28.8
+Snow ≥2 in,Queens,pre_covid,9,-34.1
+Snow ≥2 in,Queens,post_covid,2,-26.7
+Snow ≥2 in,Staten Is.,pre_covid,9,-37.3
+Snow ≥2 in,Staten Is.,post_covid,2,-37.0
