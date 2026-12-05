@@ -35,12 +35,23 @@
       <p class="caveat">Snow drops may partly reflect service cuts, not only riders staying home.</p>
     </section>
 
-    <!-- 3. STATIC CHARTS: add your PNGs from figures/ -->
     <section class="card">
       <h2>NYC boroughs and Chicago sides</h2>
-      <img src="figures/P4_areas_nyc_chicago.png" alt="Ridership change on extreme-weather weekdays by NYC borough and Chicago side">
+      <p class="note">Left of the dashed line: NYC subway. Right: Chicago 'L' rail. Hatched = fewer than 5 days.</p>
+      <label>Weather type:
+        <select id="areaEvent">
+          <option>Extreme heat</option>
+          <option>Extreme cold</option>
+          <option>Snow ≥2 in</option>
+          <option>Heavy rain ≥1 in</option>
+        </select>
+      </label>
+      <div id="areaChart" class="chart"></div>
+      <p class="note">Heat, cold and snow use one weather station per city, so some similarity between areas is built in.</p>
+      <p class="caveat">Snow drops may partly reflect service cuts, not only riders staying home.</p>
     </section>
 
+    <!-- 3. STATIC CHARTS: add your PNGs from figures/ -->
     <section class="card">
       <h2>Ridership recovery since 2019</h2>
       <img src="figures/P2_recovery_trend.png" alt="Weekday ridership relative to 2019 for NYC subway, Chicago rail and Chicago bus">
