@@ -7,8 +7,10 @@ How extreme heat, cold, snow and heavy rain relate to transit ridership in New Y
 | File | What it is |
 |---|---|
 | `Group7_Step2.ipynb` | **The final notebook.** Cleaning, cleaning log, spot-checks, briefing pack (P1–P7), Round 2 follow-up requests and Round 3 challenges. This is the one to print for submission. |
+| `Group7_Step2_Notebook.pdf`, `Group7_Step2.html` | Printouts of the final notebook, as submitted. |
 | `Group7_Step0_Clean_Join_Explore.ipynb`, `..._v2.ipynb` | Earlier Step 0 versions, kept for history. |
 | `Alex_Shirley_Rebecca_LLM_Conversations.pdf` | The three stakeholder conversations (Rounds 1–3). |
+| `Group7_Step3_Requirements_Document.pdf` | The Step 3 requirements document, as submitted: the specification the website is built against. |
 | `figures/` | Charts written by the notebook: P1–P6 (briefing pack) and P7 (Round 2). |
 | `data/raw/` | Cached downloads (NOAA, MTA, CTA). Not in git. |
 | `data/clean/` | Cleaned and joined tables, result tables, and `cleaning_log_all_sources.csv`. Not in git. |
@@ -21,11 +23,21 @@ Live at **https://shruti-chouhan.github.io/InformationVizualizationFinalProject/
 |---|---|
 | `index.html` | The data story: Story (claim, explore, Chicago commute), Data, Analysis (takeaways, requirements check) |
 | `css/style.css` | Page design |
-| `js/main.js` | All charts, built with D3 (7 views) and the interactions |
+| `js/main.js` | All charts and interactions, built with D3: 7 SVG charts (monthly trend, yearly scale, typical day, hazard overview, by area, day by day, bus minus 'L') plus D3-bound HTML (Chicago commute cards, "How sure are we?" table) |
 | `js/d3.v7.min.js` | D3 v7.9.0, bundled so the site doesn't depend on a CDN |
 | `data/` | Processed tables the site loads (see `data/README.md`) |
+| `scripts/export_site_data.py` | Rebuilds the site's tables from `data/clean/` with the notebook's own methods, and stops if any number disagrees with the notebook |
+| `Group7_Step3_Requirements_Document.pdf` | The specification the site is checked against (Analysis page, "How this site meets our requirements document") |
 
 To view locally, serve the folder (for example `python -m http.server`) and open `http://localhost:8000`; opening `index.html` straight from disk blocks the data loading.
+
+## Rebuilding the site's data
+
+1. Run `Group7_Step2.ipynb` (below) so `data/clean/` exists.
+2. From the project folder, run `python scripts/export_site_data.py` (pandas and numpy only).
+3. It rewrites `data/trend_monthly.csv`, `data/extreme_days.csv`, the calendar-day columns of `data/hazard_results.csv` and the typical-day column of `data/area_results.csv`, printing `ok:` for each check.
+
+It stops with `CHECK FAILED: …` if anything disagrees with the notebook: day counts, typical (median) and average (mean) results in every system × weather type × period, the 36 calendar days and the results without them, the rebuilt area table (days, averages and riders lost in all 72 rows), and the 2025 trend levels (NYC 74, bus 82, 'L' 60).
 
 ## Data sources
 

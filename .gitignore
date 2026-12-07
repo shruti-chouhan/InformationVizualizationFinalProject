@@ -222,8 +222,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Project data: raw downloads and cleaned tables (~725 MB); rebuilt by running the notebook
-data/
+# Project data: raw downloads and cleaned tables (~725 MB); rebuilt by running the notebook.
+# The small site tables in data/ (*.csv, README.md) ARE tracked: the website loads them.
+data/raw/
+data/clean/
 
 # macOS
 .DS_Store

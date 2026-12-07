@@ -7,7 +7,7 @@
   <meta name="description" content="How extreme heat, cold, snow and heavy rain relate to subway, 'L' and bus ridership in New York City and Chicago, 2017–2025.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=15">
   <script src="js/d3.v7.min.js?v=7.9"></script>
 </head>
 <body>
@@ -30,8 +30,8 @@
   <p class="lede">Every extreme-weather weekday in NYC and Chicago, compared with a normal weekday (2017–19 vs. 2022–25).
     Weather costs a fraction of a percent of a year's riders; COVID left a gap of about a quarter. Single bad days still matter.</p>
   <div class="stats">
-    <div class="stat"><span class="num">0.33%</span><span class="lbl">of a year's NYC subway rides: the largest weather toll (snow, 2017–19)</span></div>
-    <div class="stat"><span class="num">≤ 0.14%</span><span class="lbl">the most any hazard has cost in a year since COVID</span></div>
+    <div class="stat"><span class="num">0.33%</span><span class="lbl">of NYC subway rides in an average year: the largest weather toll (snow, 2017–19)</span></div>
+    <div class="stat"><span class="num">≤ 0.14%</span><span class="lbl">the most any weather type has cost in an average year since COVID</span></div>
     <div class="stat accent"><span class="num">74%</span><span class="lbl">NYC subway weekday riders in 2025 vs. 2019</span></div>
     <div class="stat"><span class="num">−18%</span><span class="lbl">Chicago 'L' riders on a typical extreme-cold day (about 2 a year)</span></div>
   </div>
@@ -58,7 +58,7 @@
       <p class="notice"><span>What to notice</span> NYC subway is still at <strong>74%</strong> of 2019. Shaded years are left out of the weather analysis.</p>
     </div>
     <figure class="chart-card">
-      <figcaption><h4>Weekday ridership relative to 2019, by month</h4><p class="sub">Average weekday ridership, 2019 average = 100</p></figcaption>
+      <figcaption><h4>Weekday ridership relative to 2019, by month</h4><p class="sub">Average weekday ridership, 2019 average = 100 · <a class="def-link" href="#definitions">Definitions</a></p></figcaption>
       <div class="legend" id="trendLegend"></div>
       <div id="trendChart" class="chart" role="img" aria-label="Line chart of weekday ridership relative to 2019 for NYC subway, Chicago rail and Chicago bus, 2017 to 2025"></div>
     </figure>
@@ -68,12 +68,16 @@
     <div class="story-text">
       <p class="step-num">02</p>
       <h3>Next to that gap, weather's yearly toll is tiny</h3>
-      <p class="notice"><span>What to notice</span> Each weather type costs about 0.1% of a year's riders or less. COVID's gap is <strong>26%</strong>.</p>
+      <p class="notice"><span>What to notice</span> Each weather type costs about 0.1% of a year's riders or less: the COVID gap of <strong>26%</strong> is
+        about 240 times larger. But that's a yearly total; chart 3 shows single bad days.</p>
     </div>
     <figure class="chart-card">
-      <figcaption><h4>Riders lost in a typical year vs. riders still missing since COVID</h4><p class="sub">NYC subway, % of annual weekday ridership</p></figcaption>
+      <figcaption><h4>Riders lost in an average year vs. riders still missing since COVID</h4><p class="sub">NYC subway, % of annual weekday ridership · <a class="def-link" href="#definitions">Definitions</a></p></figcaption>
       <div class="legend" id="scaleLegend"></div>
       <div id="scaleChart" class="chart short" role="img" aria-label="Bar chart comparing yearly ridership lost to each weather hazard with the gap to 2019 ridership"></div>
+      <p class="hint">Different measures, shown together for scale only. <b>Weather:</b> riders lost on extreme weekdays in an average year
+        (2022–25), as a share of the year's riders. <b>Gap:</b> how far 2025's average weekday was below 2019's. A small yearly share
+        doesn't make a bad day small.</p>
     </figure>
   </article>
 
@@ -81,12 +85,13 @@
     <div class="story-text">
       <p class="step-num">03</p>
       <h3>But a bad day is still a bad day</h3>
-      <p class="notice"><span>What to notice</span> Deep cold empties the Chicago 'L' by <strong>18%</strong>. Heat and rain: a few percent. Hollow = too few days.</p>
+      <p class="notice"><span>What to notice</span> On a typical deep-cold day the Chicago 'L' carries about <strong>18%</strong> fewer riders. A typical heat day costs 1–2% and a heavy-rain day 3–9%, depending on the system. Hollow = too few days.</p>
     </div>
     <figure class="chart-card">
-      <figcaption><h4>Ridership on a typical extreme-weather weekday, 2022–25</h4><p class="sub">Median % change vs. a normal weekday (same weekday, same month)</p></figcaption>
+      <figcaption><h4>Ridership on a typical extreme-weather weekday, 2022–25</h4><p class="sub">Median % change vs. a normal weekday (same weekday, same month) · <a class="def-link" href="#definitions">Definitions</a></p></figcaption>
       <div class="legend" id="dayLegend"></div>
-      <div id="dayChart" class="chart" role="img" aria-label="Dot plot of typical-day ridership change by weather hazard and transit system"></div>
+      <div id="dayChart" class="chart" role="group" aria-label="Dot plot of typical-day ridership change by weather type and transit system. Each dot opens that result in the explorer below."></div>
+      <p class="hint">Click a dot to explore it below.</p>
     </figure>
   </article>
 
@@ -122,30 +127,48 @@
       <div class="seg small card-toggle" id="measureSeg">
         <button data-m="median">% change</button>
         <button data-m="lost_per_year">Riders lost per year</button>
+        <button data-m="pct_of_annual">Share of the year</button>
       </div>
       <div class="legend" id="overviewLegend"></div>
-      <div id="overviewChart" class="chart" role="img" aria-label="Dumbbell chart comparing 2017–19 and 2022–25 for each weather hazard"></div>
-      <p class="hint">Hollow = fewer than 5 days, too few to say.</p>
+      <div id="overviewChart" class="chart" role="group" aria-label="Hazard overview: one row per weather type comparing 2017–19 and 2022–25. Use Tab to move between rows and Enter to select one."></div>
+      <p class="notice" id="ovNotice" aria-live="polite"></p>
+      <p class="hint">Hollow = fewer than 5 days, too few to say. <b>Changed since COVID?</b> compares the extreme-weather day itself, whichever measure is shown. "Can't tell" = fewer than 8 separate weather episodes in a period;
+        "No clear change" = the two periods' ranges overlap. Details in "How sure are we?" below. Worst days are in the tooltips,
+        that table and the day-by-day chart.<span id="shareNote"></span></p>
     </figure>
 
     <figure class="chart-card">
       <p class="card-step"><span class="lvl">3</span> By area</p>
       <figcaption><h4 id="areaTitle">By area</h4><p class="sub" id="areaSub"></p></figcaption>
       <div class="seg small card-toggle" id="areaSeg">
-        <button data-am="mean_pct">% change</button>
+        <button data-am="median_pct">% change</button>
         <button data-am="lost_per_day">Riders lost per day</button>
       </div>
       <div class="legend" id="areaLegend"></div>
       <div id="areaChart" class="chart" role="img" aria-label="Bar chart of ridership change by borough or Chicago side"></div>
+      <p class="notice" id="areaNotice" aria-live="polite"></p>
       <p class="hint" id="areaNote"></p>
     </figure>
   </div>
+
+  <details class="sure chart-card wide">
+    <summary>How sure are we? Every number behind the hazard overview for <span id="sureSystem"></span></summary>
+    <div id="sureTable" class="table-wrap"></div>
+    <p class="hint">Episode = a run of extreme weekdays within 3 days of each other (one storm or heat wave).
+      Range = where the average day falls in 95% of 3,000 resamples of whole episodes; shown only with 8 or more episodes.
+      Calendar days = days next to a federal holiday, plus two school days (see <a href="#definitions">definitions</a>).
+      Highlighted rows = the weather type selected above.
+      NYC heavy rain, 2017–19: 4 of the 27 days were snowstorms (rain totals include melted snow); without them the typical day is −2.7%
+      and the yearly share about 0.09% instead of 0.27%.</p>
+  </details>
 
   <figure class="chart-card wide" id="daysCard">
     <p class="card-step"><span class="lvl">4</span> Day by day</p>
     <figcaption><h4 id="daysTitle">Day by day</h4><p class="sub" id="daysSub"></p></figcaption>
     <div class="legend" id="daysLegend"></div>
+    <div class="leave-out" id="leaveOut"></div>
     <div id="daysChart" class="chart short"></div>
+    <p class="notice" id="daysNotice" aria-live="polite"></p>
     <div id="daysTable" class="table-wrap"></div>
   </figure>
 </section>
@@ -165,10 +188,10 @@
   <div class="grid2 align">
     <div class="story-text">
       <h3>Is the bus a better backup?</h3>
-      <p class="notice"><span>What to notice</span> No. On snow and cold days the bus fell 3–5 points more than the 'L' (bars left of zero).</p>
+      <p class="notice"><span>What to notice</span> No. On the same snow and cold days, bus ridership fell on average about 3–5 points more than the 'L' (bars left of zero), and up to 7.5 points without holiday-adjacent days.</p>
     </div>
     <figure class="chart-card">
-      <figcaption><h4>Bus minus 'L', on the same extreme-weather days</h4><p class="sub">Average difference in % change vs. a normal weekday (percentage points)</p></figcaption>
+      <figcaption><h4>Bus minus 'L', on the same extreme-weather days</h4><p class="sub">Average difference in % change vs. a normal weekday (percentage points) · <a class="def-link" href="#definitions">Definitions</a></p></figcaption>
       <div class="legend" id="brLegend"></div>
       <div id="brChart" class="chart short" role="img" aria-label="Bar chart of the bus-minus-rail difference in ridership change, by hazard and period"></div>
     </figure>
@@ -204,34 +227,62 @@
     </div>
   </div>
 
+  <div class="table-wrap">
+  <table class="datasheet">
+    <thead><tr><th>Source</th><th>What it measures</th><th>Years</th><th>Unit we used</th><th class="num">Rows after cleaning</th></tr></thead>
+    <tbody>
+      <tr><td>MTA Subway Hourly Ridership</td><td>Riders entering each station, by hour</td><td>Jan 13, 2017–2025 (the dataset starts there)</td><td>Station-day, 426 stations</td><td class="num">1,394,996</td></tr>
+      <tr><td>CTA daily boarding totals</td><td>Rides on all buses and all 'L' trains, per day</td><td>2017–2025</td><td>System-day</td><td class="num">3,287</td></tr>
+      <tr><td>CTA 'L' station entries</td><td>Riders entering each 'L' station, per day</td><td>2017–2025</td><td>Station-day, 143 stations</td><td class="num">466,329</td></tr>
+      <tr><td>NOAA GHCN-Daily</td><td>Daily high and low temperature, precipitation, snowfall</td><td>Dec 2016–2025</td><td>Weather-station-day, 5 stations</td><td class="num">16,590</td></tr>
+    </tbody>
+  </table>
+  </div>
+
   <h3>Why it matters</h3>
-  <p>Agencies plan service around storms and heat waves; commuters decide whether to rely on the train. Both need to know how much ridership really changes, and whether COVID changed that.</p>
+  <p>Transit agencies decide how much service to run and how to budget when a storm or heat wave is coming, and riders decide whether to trust the
+    train or have a backup plan. Both depend on how much ridership actually changes on extreme-weather days. COVID makes that a fresh question:
+    with hybrid work, fewer people have to travel on a bad day, so the old answers may no longer hold.</p>
 
   <h3>How we combined and cleaned it</h3>
   <ol class="steps">
-    <li><strong>Downloaded</strong> hundreds of millions of hourly MTA rows, summed per station and day on the server.</li>
-    <li><strong>Cleaned</strong> each source and logged every decision: duplicates, failed quality checks, changed station IDs, outages, and near-zero days (treated as closures).</li>
+    <li><strong>Downloaded</strong> about 208 million hourly MTA rows, summed to one total per station and day on the data portal's server.</li>
+    <li><strong>Cleaned</strong> each source: duplicates, values that failed NOAA's quality checks, station IDs that changed over the years, outages, and near-zero station-days (treated as closures).</li>
     <li><strong>Flagged extreme days</strong> using 2017–19 thresholds (see <a href="#definitions">definitions</a>).</li>
-    <li><strong>Joined</strong> weather to ridership by city, date and nearest weather station, then spot-checked 20 random rows per table against the raw data.</li>
+    <li><strong>Joined</strong> weather to ridership by city and date, and gave each station its nearest weather station for rain.</li>
     <li><strong>Compared</strong> each extreme weekday with a normal weekday from the same month.</li>
   </ol>
+
+  <div class="checked">
+    <h3>How we checked it</h3>
+    <ul>
+      <li><strong>115 cleaning decisions logged</strong>, each with the issue, the rows affected, what we did and the alternative we rejected.</li>
+      <li><strong>83 automatic checks</strong> that stop the notebook if anything is off: a missing month, a join that loses rows, a station that doesn't match.</li>
+      <li><strong>100 random rows re-checked against the raw downloads</strong> (20 per table): 349 of 350 values matched, and the one difference is a value a logged cleaning step changed on purpose.</li>
+      <li><strong>The site's numbers are rebuilt from the cleaned data</strong> by <code>scripts/export_site_data.py</code> with the notebook's own methods; it stops if any number disagrees with the notebook.</li>
+    </ul>
+    <p>Full log and checks: <a href="https://github.com/shruti-chouhan/InformationVizualizationFinalProject/blob/main/Group7_Step2.ipynb">our notebook</a> (Parts 5 and 10).</p>
+  </div>
 
   <details id="definitions" class="defs" open>
     <summary>Definitions and limits</summary>
     <dl>
       <dt>Extreme heat</dt><dd>Hottest 5% of 2017–19 summer days: high ≥ 92°F (NYC), ≥ 93°F (Chicago).</dd>
       <dt>Extreme cold</dt><dd>Coldest 5% of 2017–19 winter days: low ≤ 14°F (NYC), ≤ −1°F (Chicago).</dd>
-      <dt>Snow / heavy rain</dt><dd>2+ inches of snow; 1+ inch of rain.</dd>
+      <dt>Snow / heavy rain</dt><dd>2+ inches of snow; 1+ inch of rain. NOAA's rain total includes melted snow, so 4 NYC heavy-rain weekdays in 2017–19
+        were snowstorms also counted as snow days. We kept them, to match our notebook and requirements document; without them, NYC's
+        2017–19 typical rain day is −2.7% (not −3.1%) and rain's yearly share about 0.09% (not 0.27%).</dd>
       <dt>Normal weekday</dt><dd>Median of ordinary weekdays on the same weekday, month and year.</dd>
-      <dt>Periods</dt><dd>2017–19 vs. 2022–25, weekdays only; 2020–21 and Dec 20–Jan 2 left out.</dd>
-      <dt>Typical / average</dt><dd>Median / mean.</dd>
+      <dt>Periods</dt><dd>2017–19 vs. 2022–25, weekdays only; 2020–21 and Dec 20–Jan 2 left out. Jan–Feb 2020 came before COVID but is left out to keep whole calendar years; it holds only 3 extreme weekdays, all in Chicago.</dd>
+      <dt>Typical / average</dt><dd><b>Typical</b> = the median: the middle extreme day, which one blizzard or closure can't drag down. <b>Average</b> = the mean, which a few very bad days can pull well below the typical day. <b>Average year</b> = riders lost per year, averaged over the years in each period.</dd>
       <dt>Range</dt><dd>From resampling weather episodes; shown only with 8+ episodes.</dd>
     </dl>
     <h4>Limits</h4>
     <ul>
       <li><strong>Fewer riders ≠ riders staying home:</strong> service cuts look the same in our data.</li>
       <li><strong>Extreme days are rare:</strong> ~2 Chicago cold weekdays a year; 2 NYC snow weekdays since COVID.</li>
-      <li><strong>One weather station per city</strong> for heat, cold and snow.</li>
+      <li><strong>One weather station per city</strong> for heat, cold and snow, so boroughs and sides of Chicago can't differ in those.</li>
+      <li><strong>Rain totals include melted snow:</strong> 4 NYC heavy-rain days in 2017–19 were snowstorms (see heavy rain above).</li>
       <li><strong>CTA restated its 2025 counts</strong>, so 2025 Chicago levels aren't comparable.</li>
       <li><strong>Entries vs. boardings:</strong> compare changes within a system, not totals across cities.</li>
     </ul>
@@ -254,10 +305,11 @@
   <h2>Takeaways</h2>
   <div class="take-grid">
     <div class="take"><p class="t-num">1</p><p><strong>Weather is a small yearly cost:</strong> at most 0.33% of a year's rides, and ≤ 0.14% since COVID, next to a 26% recovery gap.</p></div>
-    <div class="take"><p class="t-num">2</p><p><strong>Single days can be big:</strong> NYC snow −30% (biggest drops were the 7.6"+ storms); Chicago cold −18%.</p></div>
-    <div class="take"><p class="t-num">3</p><p><strong>Heat is small:</strong> 2–3% lower in NYC since COVID; not enough to call a change.</p></div>
-    <div class="take"><p class="t-num">4</p><p><strong>The bus isn't a better backup:</strong> it fell 3–5 points more than the 'L' on cold and snow days.</p></div>
-    <div class="take"><p class="t-num">5</p><p><strong>Neighborhoods respond alike:</strong> within a few points of each other; losses follow where riders are.</p></div>
+    <div class="take"><p class="t-num">2</p><p><strong>Single days can be big:</strong> a typical NYC snow day was −30% in 2017–19 (the four biggest drops were the storms of 7.6 in or more); a typical Chicago 'L' cold day is about −18% in both periods.</p></div>
+    <div class="take"><p class="t-num">3</p><p><strong>Heat is small:</strong> a typical extreme-heat day in NYC is about 2% below normal since COVID (−1.8%, vs. +0.1% before); not enough to call a change.</p></div>
+    <div class="take"><p class="t-num">4</p><p><strong>The bus isn't a better backup:</strong> on the same cold and snow days, bus ridership fell on average about 3–5 points more than the 'L' (up to 7.5 without holiday-adjacent days).</p></div>
+    <div class="take"><p class="t-num">5</p><p><strong>Areas differ by a few points, with one pattern:</strong> on a typical extreme day, boroughs and sides of Chicago are mostly within about 5 points of each other (at most 7.5). But Chicago's South Side had the biggest drop of the four sides in all 8 comparisons, and Staten Island the biggest of the boroughs in 4 of 6 (one a tie with Manhattan). Ridership counts alone can't tell us why: it could be who rides there and why they travel, or local weather that one weather station per city misses.
+      In raw numbers, the busiest areas (Manhattan; Chicago's North Side and the Loop) lose the most riders, simply because they have the most riders, not because they're hit harder.</p></div>
   </div>
 
   <h3>What this data can't tell us</h3>
@@ -272,30 +324,56 @@
 <!-- ============ 6. REQUIREMENTS CHECK ============ -->
 <section id="requirements" class="section prose">
     <h2>How this site meets our requirements document</h2>
-  <p>Our <a href="Group7_Step3_Requirements_Document.html">requirements document</a> set the main claim (C1), the default view and the must-haves below.
+  <p>Our <a href="Group7_Step3_Requirements_Document.pdf">requirements document</a> set the main claim (C1), the default view and the must-haves below.
     Acceptance test: each stakeholder answers their question in about two minutes. Alex sees hazards by borough, Shirley gets a plain rule, and Rebecca sees the days behind every number.</p>
   <div class="table-wrap">
   <table class="req">
     <thead><tr><th>#</th><th>Must-have</th><th>Status</th><th>Where / notes</th></tr></thead>
     <tbody>
-      <tr><td>M1</td><td>Scale headline and hazard overview with n; small samples marked</td><td><span class="ok">Met</span></td><td>Opening headline and stat tiles; <a href="#explore">hazard overview</a> with n on every row; hollow markers for fewer than 5 days.</td></tr>
-      <tr><td>M2</td><td>Period comparison with "can't tell" labeling</td><td><span class="ok">Met</span></td><td>Both periods on every row; hollow "too few days" markers; "can't tell" box in the story.</td></tr>
-      <tr><td>M3</td><td>Annual impact panel beside the trend, 2025 CTA counts shaded</td><td><span class="ok">Met</span></td><td>Story views 1 and 2; "Riders lost per year" switch in the explorer.</td></tr>
+      <tr><td>M1</td><td>Scale headline and hazard overview: typical day, worst day, weekdays per year and n; small samples marked</td><td><span class="ok">Met</span></td><td>Opening headline and stat tiles; <a href="#explore">hazard overview</a> with n and weekdays per year on every row and hollow markers for fewer than 5 days. Worst days are in the tooltips and the "How sure are we?" table rather than plotted (see changes below).</td></tr>
+      <tr><td>M2</td><td>Period comparison with "can't tell" labeling</td><td><span class="ok">Met</span></td><td>Both periods on every row, with a "Changed since COVID?" verdict ("Too few days", "Can't tell", "No clear change") from day and episode counts and overlapping ranges; "can't tell" box in the story.</td></tr>
+      <tr><td>M3</td><td>Annual impact panel beside the trend, 2025 CTA counts shaded</td><td><span class="ok">Met</span></td><td>Story views 1 and 2; "Riders lost per year" and "Share of the year" switches in the explorer.</td></tr>
       <tr><td>M4</td><td>Area breakdown in % and riders, with weather-station caveat</td><td><span class="ok">Met</span></td><td>"By area" view with a % / riders toggle and the caveat beside it.</td></tr>
       <tr><td>M5</td><td>Chicago trains view in plain language, with rule of thumb</td><td><span class="ok">Met</span></td><td><a href="#commute">Chicago commute</a> section, built from the data, with the bus comparison.</td></tr>
-      <tr><td>M6</td><td>Day-level drill-down</td><td><span class="part">Partly met</span></td><td>Day lists for NYC snow and Chicago 'L' cold, the two results stakeholders challenged. Others stay in the notebook; the full table (~300 MB) is too large to host.</td></tr>
-      <tr><td>M7</td><td>Definitions and limits reachable from every view</td><td><span class="ok">Met</span></td><td><a href="#definitions">Definitions and limits</a> on the Data page, linked from the explorer.</td></tr>
+      <tr><td>M6</td><td>Day-level drill-down</td><td><span class="ok">Met</span></td><td>"Day by day" view for every system and weather type: each extreme weekday with its % change, riders, weather and any calendar, closure or snowstorm flag.</td></tr>
+      <tr><td>M7</td><td>Definitions and limits reachable from every view</td><td><span class="ok">Met</span></td><td><a href="#definitions">Definitions and limits</a> on the Data page, linked from every story chart's caption and from the explorer; short definitions in the hints under each chart.</td></tr>
       <tr><td>M8</td><td>Presets and system selector</td><td><span class="ok">Met</span></td><td>System switch plus "NYC budget" and "Chicago commute" presets.</td></tr>
-      <tr><td>M9</td><td>Plain language throughout</td><td><span class="ok">Met</span></td><td>Plain labels ("typical day", "fewer riders") and a "what to notice" note on each view.</td></tr>
+      <tr><td>M9</td><td>Plain language throughout</td><td><span class="ok">Met</span></td><td>Plain labels ("typical day", "fewer riders"), a "what to notice" note on every view (in the explorer, written from the data for the current selection), and statistics kept in the optional "How sure are we?" panel.</td></tr>
     </tbody>
   </table>
   </div>
+
+  <h3>Exploration tasks</h3>
+  <div class="table-wrap">
+  <table class="req">
+    <thead><tr><th>#</th><th>Task</th><th>Status</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>T1</td><td>See each weather type on its own</td><td><span class="ok">Met</span></td><td>One row per weather type in every view; click a row to select it.</td></tr>
+      <tr><td>T2</td><td>How often next to how big</td><td><span class="ok">Met</span></td><td>Weekdays per year beside every overview row; commute cards.</td></tr>
+      <tr><td>T3</td><td>How sure a number is</td><td><span class="ok">Met</span></td><td>n on every row, hollow or hatched small samples, "Changed since COVID?" verdicts, and the "How sure are we?" table (days, episodes, ranges).</td></tr>
+      <tr><td>T4</td><td>Choose the system or city</td><td><span class="ok">Met</span></td><td>System switch and presets.</td></tr>
+      <tr><td>T5</td><td>Compare periods</td><td><span class="ok">Met</span></td><td>Both periods on every overview, area and day-by-day view.</td></tr>
+      <tr><td>T6</td><td>Switch the measure</td><td><span class="ok">Met</span></td><td>% change, riders lost per year and share of the year.</td></tr>
+      <tr><td>T7</td><td>Drill down from system to area to station</td><td><span class="part">Partly met</span></td><td>System and area (borough or Chicago side), in % and riders. Station level not built (nice-to-have N2): our station results cover heat only (claim C7).</td></tr>
+      <tr><td>T8</td><td>Open the days behind any result</td><td><span class="ok">Met</span></td><td>"Day by day" chart and tooltips for every system and weather type, with calendar, closure and snowstorm flags.</td></tr>
+      <tr><td>T9</td><td>Definitions and limits where the numbers are</td><td><span class="ok">Met</span></td><td>Hints under each chart; <a href="#definitions">definitions and limits</a> on the Data page.</td></tr>
+      <tr><td>T10</td><td>Bus vs. rail on the same days</td><td><span class="ok">Met</span></td><td>"Is the bus a better backup?" chart.</td></tr>
+      <tr><td>T11</td><td>Check robustness</td><td><span class="ok">Met</span></td><td>"Leave out" boxes on the day-by-day chart recompute the typical and worst day without days next to a holiday or school break, closure days or snowstorms counted as rain; the "How sure are we?" table gives mean vs. median and results without calendar days. "Without 2025" stays in the notebook (Part 9).</td></tr>
+    </tbody>
+  </table>
+  </div>
+
   <h3>Changes from the requirements, and why</h3>
   <ul>
+    <li><strong>Opening view (K1):</strong> the site opens on the story, not on the hazard overview, because the assignment asks for a story a reader understands before touching any controls. The two presets (K1) are in the explorer.</li>
+    <li><strong>Worst day (M1):</strong> in tooltips and the "How sure are we?" table, not plotted. Worst days reach −86%, and drawing them would squash the −2% to −6% results the overview exists to compare.</li>
+    <li><strong>Uncertainty (K3):</strong> built as planned: a typical day with n on every row, and full statistics in an optional "How sure are we?" panel. Ranges appear in tooltips and that panel, not on the chart, because they describe the average day while the chart shows the typical (median) day.</li>
+    <li><strong>Keyboard and screen readers:</strong> weather-type rows can be reached with Tab and selected with Enter or Space, and each row's name gives its numbers. Tooltips need a mouse, but everything in them is also in the "What to notice" notes and the "How sure are we?" table.</li>
     <li><strong>Small samples:</strong> hatched on bars as planned, hollow on dots (hatching doesn't read on dots).</li>
-    <li><strong>Simpler explorer:</strong> the mean/range view and holiday toggle (N1) were cut to keep one drill-down path; both checks remain in the notebook.</li>
+    <li><strong>Robustness (N1):</strong> instead of separate toggles for the whole site, "Leave out" boxes on the day-by-day chart, where the reader can see which days are removed; the "How sure are we?" table covers mean vs. median and results without calendar days. Leaving out days changes the typical and worst day shown, not the "Changed since COVID?" verdict, which comes from the notebook's resampled ranges.</li>
+    <li><strong>Heavy rain:</strong> NOAA's rain total includes melted snow, so 4 NYC 2017–19 heavy-rain days were snowstorms. We kept them to match the notebook and flagged them in the tooltips, day-by-day chart and <a href="#definitions">definitions</a>.</li>
+    <li><strong>Areas (C6):</strong> the area chart now shows the typical (median) day, like the rest of the site; the requirements' "within a few points" came from averages. On typical days the spread is mostly under 5 points (at most 7.5), and one pattern appears that the requirements didn't state: Chicago's South Side has the biggest drop in every comparison, and Staten Island in 4 of NYC's 6 (one a tie).</li>
     <li><strong>Nice-to-haves:</strong> bus-vs.-'L' chart (N3) built; N2, N4–N6 not built.</li>
-    <li><strong>Monthly trend</strong> is read from the notebook's P2 chart; its 2025 averages match the notebook (74, 82, 60).</li>
   </ul>
 </section>
 <a class="next" href="#story">Back to the story ↑</a>
@@ -305,13 +383,13 @@
 <footer>
   <p><strong>Urban Transit and Extreme Weather</strong> · Group 7: Hannah Alexander, Shruti Chouhan, Daniel Grasmeder</p>
   <p><a href="https://github.com/shruti-chouhan/InformationVizualizationFinalProject/blob/main/Group7_Step2.ipynb">Notebook (cleaning and analysis)</a> ·
-     <a href="Group7_Step3_Requirements_Document.html">Requirements document</a> ·
+     <a href="Group7_Step3_Requirements_Document.pdf">Requirements document</a> ·
      <a href="Alex_Shirley_Rebecca_LLM_Conversations.pdf">Stakeholder conversations</a> ·
      <a href="https://github.com/shruti-chouhan/InformationVizualizationFinalProject">GitHub repository</a></p>
   <p class="small">Data: MTA (NY Open Data), CTA (Chicago Data Portal), NOAA NCEI. Charts built with D3.js.</p>
 </footer>
 
 <div id="tooltip" class="tooltip" role="tooltip"></div>
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=27"></script>
 </body>
 </html>

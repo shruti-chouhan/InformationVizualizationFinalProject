@@ -1,73 +1,73 @@
-city,area,event,period,n_days,mean_pct,lost_per_day
-NYC,Bronx,Extreme cold,2017–19,5,-9.2,41594
-NYC,Bronx,Extreme cold,2022–25,4,-4.7,12836
-NYC,Brooklyn,Extreme cold,2017–19,5,-7.5,88694
-NYC,Brooklyn,Extreme cold,2022–25,4,-4.3,35631
-Chicago,Central (Loop),Extreme cold,2017–19,7,-29.3,63402
-Chicago,Central (Loop),Extreme cold,2022–25,7,-22.4,23776
-Chicago,North Side,Extreme cold,2017–19,7,-30.7,60919
-Chicago,North Side,Extreme cold,2022–25,7,-23.1,23798
-Chicago,South Side,Extreme cold,2017–19,7,-32.7,23743
-Chicago,South Side,Extreme cold,2022–25,7,-24.5,9449
-Chicago,West Side,Extreme cold,2017–19,7,-32.0,29859
-Chicago,West Side,Extreme cold,2022–25,7,-24.1,12143
-NYC,Manhattan,Extreme cold,2017–19,5,-5.0,151687
-NYC,Manhattan,Extreme cold,2022–25,4,-3.4,66363
-NYC,Queens,Extreme cold,2017–19,5,-7.9,59651
-NYC,Queens,Extreme cold,2022–25,4,-5.5,30627
-NYC,Staten Is.,Extreme cold,2017–19,5,-10.4,1515
-NYC,Staten Is.,Extreme cold,2022–25,4,-7.9,594
-NYC,Bronx,Extreme heat,2017–19,19,-0.4,2176
-NYC,Bronx,Extreme heat,2022–25,27,-3.8,10642
-NYC,Brooklyn,Extreme heat,2017–19,19,-0.4,5222
-NYC,Brooklyn,Extreme heat,2022–25,27,-3.4,29996
-Chicago,Central (Loop),Extreme heat,2017–19,12,1.7,-3559
-Chicago,Central (Loop),Extreme heat,2022–25,21,-3.1,3663
-Chicago,North Side,Extreme heat,2017–19,12,1.1,-1724
-Chicago,North Side,Extreme heat,2022–25,21,-3.3,3788
-Chicago,South Side,Extreme heat,2017–19,12,-0.5,489
-Chicago,South Side,Extreme heat,2022–25,21,-2.7,1198
-Chicago,West Side,Extreme heat,2017–19,12,0.6,-392
-Chicago,West Side,Extreme heat,2022–25,21,-2.3,1253
-NYC,Manhattan,Extreme heat,2017–19,19,-1.2,38196
-NYC,Manhattan,Extreme heat,2022–25,27,-2.8,62852
-NYC,Queens,Extreme heat,2017–19,19,-0.1,1015
-NYC,Queens,Extreme heat,2022–25,27,-2.8,16635
-NYC,Staten Is.,Extreme heat,2017–19,19,-1.5,227
-NYC,Staten Is.,Extreme heat,2022–25,27,-5.0,392
-NYC,Bronx,Heavy rain ≥1 in,2017–19,23,-8.7,42161
-NYC,Bronx,Heavy rain ≥1 in,2022–25,29,-5.9,16602
-NYC,Brooklyn,Heavy rain ≥1 in,2017–19,27,-10.0,126131
-NYC,Brooklyn,Heavy rain ≥1 in,2022–25,25,-6.6,56892
-Chicago,Central (Loop),Heavy rain ≥1 in,2017–19,21,-2.9,6602
-Chicago,Central (Loop),Heavy rain ≥1 in,2022–25,22,-6.0,7009
-Chicago,North Side,Heavy rain ≥1 in,2017–19,23,-3.6,7512
-Chicago,North Side,Heavy rain ≥1 in,2022–25,14,-6.3,7067
-Chicago,South Side,Heavy rain ≥1 in,2017–19,21,-5.7,4689
-Chicago,South Side,Heavy rain ≥1 in,2022–25,22,-7.5,3286
-Chicago,West Side,Heavy rain ≥1 in,2017–19,21,-4.5,4418
-Chicago,West Side,Heavy rain ≥1 in,2022–25,22,-6.4,3340
-NYC,Manhattan,Heavy rain ≥1 in,2017–19,27,-7.8,247183
-NYC,Manhattan,Heavy rain ≥1 in,2022–25,25,-4.7,99779
-NYC,Queens,Heavy rain ≥1 in,2017–19,24,-8.7,70993
-NYC,Queens,Heavy rain ≥1 in,2022–25,20,-5.8,33822
-NYC,Staten Is.,Heavy rain ≥1 in,2017–19,27,-9.5,1464
-NYC,Staten Is.,Heavy rain ≥1 in,2022–25,25,-6.2,476
-NYC,Bronx,Snow ≥2 in,2017–19,9,-35.0,170628
-NYC,Bronx,Snow ≥2 in,2022–25,2,-28.4,71468
-NYC,Brooklyn,Snow ≥2 in,2017–19,9,-34.2,430008
-NYC,Brooklyn,Snow ≥2 in,2022–25,2,-26.5,201807
-Chicago,Central (Loop),Snow ≥2 in,2017–19,9,-6.2,13822
-Chicago,Central (Loop),Snow ≥2 in,2022–25,13,-6.6,6504
-Chicago,North Side,Snow ≥2 in,2017–19,9,-5.8,11902
-Chicago,North Side,Snow ≥2 in,2022–25,13,-5.8,5950
-Chicago,South Side,Snow ≥2 in,2017–19,9,-10.6,8502
-Chicago,South Side,Snow ≥2 in,2022–25,13,-7.6,2832
-Chicago,West Side,Snow ≥2 in,2017–19,9,-7.7,7523
-Chicago,West Side,Snow ≥2 in,2022–25,13,-6.2,3160
-NYC,Manhattan,Snow ≥2 in,2017–19,9,-31.3,989862
-NYC,Manhattan,Snow ≥2 in,2022–25,2,-28.8,522120
-NYC,Queens,Snow ≥2 in,2017–19,9,-34.1,275331
-NYC,Queens,Snow ≥2 in,2022–25,2,-26.7,135077
-NYC,Staten Is.,Snow ≥2 in,2017–19,9,-37.3,5817
-NYC,Staten Is.,Snow ≥2 in,2022–25,2,-37.0,2504
+city,area,event,period,n_days,mean_pct,lost_per_day,median_pct
+NYC,Bronx,Extreme cold,2017–19,5,-9.2,41594,-7.4
+NYC,Bronx,Extreme cold,2022–25,4,-4.7,12836,-4.2
+NYC,Brooklyn,Extreme cold,2017–19,5,-7.5,88694,-6.4
+NYC,Brooklyn,Extreme cold,2022–25,4,-4.3,35631,-3.8
+Chicago,Central (Loop),Extreme cold,2017–19,7,-29.3,63402,-13.9
+Chicago,Central (Loop),Extreme cold,2022–25,7,-22.4,23776,-17.6
+Chicago,North Side,Extreme cold,2017–19,7,-30.7,60919,-18.3
+Chicago,North Side,Extreme cold,2022–25,7,-23.1,23798,-17.8
+Chicago,South Side,Extreme cold,2017–19,7,-32.7,23743,-21.4
+Chicago,South Side,Extreme cold,2022–25,7,-24.5,9449,-18.7
+Chicago,West Side,Extreme cold,2017–19,7,-32.0,29859,-19.4
+Chicago,West Side,Extreme cold,2022–25,7,-24.1,12143,-18.6
+NYC,Manhattan,Extreme cold,2017–19,5,-5.0,151687,-3.8
+NYC,Manhattan,Extreme cold,2022–25,4,-3.4,66363,-3.2
+NYC,Queens,Extreme cold,2017–19,5,-7.9,59651,-6.2
+NYC,Queens,Extreme cold,2022–25,4,-5.5,30627,-4.9
+NYC,Staten Is.,Extreme cold,2017–19,5,-10.4,1515,-10.4
+NYC,Staten Is.,Extreme cold,2022–25,4,-7.9,594,-7.5
+NYC,Bronx,Extreme heat,2017–19,19,-0.4,2176,0.0
+NYC,Bronx,Extreme heat,2022–25,27,-3.8,10642,-4.3
+NYC,Brooklyn,Extreme heat,2017–19,19,-0.4,5222,0.2
+NYC,Brooklyn,Extreme heat,2022–25,27,-3.4,29996,-2.6
+Chicago,Central (Loop),Extreme heat,2017–19,12,1.7,-3559,2.3
+Chicago,Central (Loop),Extreme heat,2022–25,21,-3.1,3663,-2.0
+Chicago,North Side,Extreme heat,2017–19,12,1.1,-1724,-0.6
+Chicago,North Side,Extreme heat,2022–25,21,-3.3,3788,-3.0
+Chicago,South Side,Extreme heat,2017–19,12,-0.5,489,-2.0
+Chicago,South Side,Extreme heat,2022–25,21,-2.7,1198,-4.0
+Chicago,West Side,Extreme heat,2017–19,12,0.6,-392,-1.0
+Chicago,West Side,Extreme heat,2022–25,21,-2.3,1253,-1.2
+NYC,Manhattan,Extreme heat,2017–19,19,-1.2,38196,0.0
+NYC,Manhattan,Extreme heat,2022–25,27,-2.8,62852,-1.2
+NYC,Queens,Extreme heat,2017–19,19,-0.1,1015,0.5
+NYC,Queens,Extreme heat,2022–25,27,-2.8,16635,-2.7
+NYC,Staten Is.,Extreme heat,2017–19,19,-1.5,227,-1.0
+NYC,Staten Is.,Extreme heat,2022–25,27,-5.0,392,-5.3
+NYC,Bronx,Heavy rain ≥1 in,2017–19,23,-8.7,42161,-6.2
+NYC,Bronx,Heavy rain ≥1 in,2022–25,29,-5.9,16602,-4.5
+NYC,Brooklyn,Heavy rain ≥1 in,2017–19,27,-10.0,126131,-5.6
+NYC,Brooklyn,Heavy rain ≥1 in,2022–25,25,-6.6,56892,-3.9
+Chicago,Central (Loop),Heavy rain ≥1 in,2017–19,21,-2.9,6602,-2.8
+Chicago,Central (Loop),Heavy rain ≥1 in,2022–25,22,-6.0,7009,-5.2
+Chicago,North Side,Heavy rain ≥1 in,2017–19,23,-3.6,7512,-3.8
+Chicago,North Side,Heavy rain ≥1 in,2022–25,14,-6.3,7067,-5.2
+Chicago,South Side,Heavy rain ≥1 in,2017–19,21,-5.7,4689,-5.3
+Chicago,South Side,Heavy rain ≥1 in,2022–25,22,-7.5,3286,-6.2
+Chicago,West Side,Heavy rain ≥1 in,2017–19,21,-4.5,4418,-3.7
+Chicago,West Side,Heavy rain ≥1 in,2022–25,22,-6.4,3340,-4.6
+NYC,Manhattan,Heavy rain ≥1 in,2017–19,27,-7.8,247183,-2.4
+NYC,Manhattan,Heavy rain ≥1 in,2022–25,25,-4.7,99779,-1.5
+NYC,Queens,Heavy rain ≥1 in,2017–19,24,-8.7,70993,-4.2
+NYC,Queens,Heavy rain ≥1 in,2022–25,20,-5.8,33822,-5.6
+NYC,Staten Is.,Heavy rain ≥1 in,2017–19,27,-9.5,1464,-2.6
+NYC,Staten Is.,Heavy rain ≥1 in,2022–25,25,-6.2,476,-3.7
+NYC,Bronx,Snow ≥2 in,2017–19,9,-35.0,170628,-28.6
+NYC,Bronx,Snow ≥2 in,2022–25,2,-28.4,71468,-28.4
+NYC,Brooklyn,Snow ≥2 in,2017–19,9,-34.2,430008,-25.2
+NYC,Brooklyn,Snow ≥2 in,2022–25,2,-26.5,201807,-26.5
+Chicago,Central (Loop),Snow ≥2 in,2017–19,9,-6.2,13822,-0.5
+Chicago,Central (Loop),Snow ≥2 in,2022–25,13,-6.6,6504,-2.9
+Chicago,North Side,Snow ≥2 in,2017–19,9,-5.8,11902,-0.6
+Chicago,North Side,Snow ≥2 in,2022–25,13,-5.8,5950,-4.5
+Chicago,South Side,Snow ≥2 in,2017–19,9,-10.6,8502,-7.5
+Chicago,South Side,Snow ≥2 in,2022–25,13,-7.6,2832,-7.2
+Chicago,West Side,Snow ≥2 in,2017–19,9,-7.7,7523,-1.0
+Chicago,West Side,Snow ≥2 in,2022–25,13,-6.2,3160,-4.8
+NYC,Manhattan,Snow ≥2 in,2017–19,9,-31.3,989862,-32.3
+NYC,Manhattan,Snow ≥2 in,2022–25,2,-28.8,522120,-28.8
+NYC,Queens,Snow ≥2 in,2017–19,9,-34.1,275331,-27.1
+NYC,Queens,Snow ≥2 in,2022–25,2,-26.7,135077,-26.7
+NYC,Staten Is.,Snow ≥2 in,2017–19,9,-37.3,5817,-32.3
+NYC,Staten Is.,Snow ≥2 in,2022–25,2,-37.0,2504,-37.0
