@@ -15,10 +15,10 @@ const CHI_AREAS = ["Central (Loop)", "North Side", "West Side", "South Side"];
 const MIN_DAYS = 5;
 
 const MEASURES = {
-  median:        { label: "typical day (median % change)", axis: "% change vs. a normal weekday", kind: "pct" },
-  mean:          { label: "average day (mean % change)",   axis: "% change vs. a normal weekday", kind: "pct" },
+  median:        { label: "% change on a typical bad-weather day", axis: "% change vs. a normal weekday", kind: "pct" },
+  mean:          { label: "% change on an average bad-weather day",   axis: "% change vs. a normal weekday", kind: "pct" },
   lost_per_year: { label: "riders lost per year",          axis: "Riders lost per year (fewer riders than normal weekdays)", kind: "riders" },
-  pct_of_annual: { label: "share of annual ridership lost", axis: "% of annual ridership lost", kind: "share" },
+  pct_of_annual: { label: "share of the year's riders lost", axis: "% of annual ridership lost", kind: "share" },
 };
 
 const state = { preset: "nyc", system: "NYC subway", measure: "lost_per_year", hazard: "Snow ≥2 in", noCal: false, areaMeasure: "lost_per_day" };
@@ -276,8 +276,9 @@ function syncControls() {
   d3.select("#measureSel").property("value", state.measure);
   d3.select("#noCal").property("checked", state.noCal);
   const M = MEASURES[state.measure];
-  const calNote = M.kind === "pct" ? (state.noCal ? "days next to holidays <b>left out</b>" : "all extreme weekdays") : "all extreme weekdays (the holiday option applies to % measures only)";
-  d3.select("#status").html(`You are looking at <b>${SYS_LABEL[state.system]}</b> · <b>${M.label}</b> · 2017–19 vs. 2022–25 · ${calNote} · selected hazard: <b>${HAZ_SHORT[state.hazard]}</b>`);
+  const calNote = M.kind === "pct" ? (state.noCal ? "days next to holidays <b>left out</b>" : "all extreme weekdays") : "all extreme weekdays";
+  const presetNote = state.preset ? `<b>${state.preset === "nyc" ? "NYC service &amp; budget" : "Chicago 'L' commute"}</b> view · ` : "Your selection · ";
+  d3.select("#status").html(presetNote + `<b>${SYS_LABEL[state.system]}</b> · ${M.label} · ${calNote} · <b>${HAZ_SHORT[state.hazard]}</b> selected`);
 }
 
 /* value accessor for the overview, given measure + holiday toggle */
@@ -295,7 +296,7 @@ function drawOverview() {
   const { svg, W, H: Ht } = svgFor("overviewChart");
   const M = MEASURES[state.measure], f = fmtBy(M.kind);
   d3.select("#overviewTitle").text(`Hazard overview: ${SYS_LABEL[state.system]}`);
-  d3.select("#overviewSub").text(M.kind === "pct" ? `${M.label[0].toUpperCase() + M.label.slice(1)} on extreme-weather weekdays vs. a normal weekday`
+  d3.select("#overviewSub").text(M.kind === "pct" ? `${M.label[0].toUpperCase() + M.label.slice(1)}, compared with a normal weekday`
     : M.kind === "riders" ? "Riders lost in a typical year to each hazard (days per year × riders lost per day)" : "Riders lost in a typical year as a share of the year's ridership");
 
   const rows = HAZARDS.map(h => {
@@ -363,8 +364,8 @@ function drawArea() {
   const am = state.areaMeasure, kind = am === "mean_pct" ? "pct" : "riders", f = fmtBy(kind);
   d3.select("#areaTitle").text(`${HAZ_SHORT[state.hazard]} by ${isNYC ? "NYC borough" : "Chicago side ('L' stations)"}`);
   d3.select("#areaSub").text(am === "mean_pct" ? "Average % change vs. a normal weekday" : "Riders lost on an average extreme weekday");
-  d3.select("#areaNote").html((state.system === "Chicago bus" ? "<b>Area data exists for 'L' stations only</b>, so this shows the 'L' by side. " : "") +
-    "Heat, cold and snow are measured at one weather station per city, so some similarity between areas is built in. Manhattan and Loop entries include riders who live elsewhere. Hatched bars = fewer than 5 days.");
+  d3.select("#areaNote").html((state.system === "Chicago bus" ? "<b>Bus has no area data</b>, so this shows the 'L'. " : "") +
+    "One weather station per city for heat, cold and snow, so areas look alike partly by design. Hatched = fewer than 5 days.");
 
   const data = areas.flatMap(a => PERIODS.map(p => {
     const r = DATA.area.find(d => d.area === a && d.event === state.hazard && d.period === p);
@@ -413,8 +414,7 @@ function drawDays() {
   if (!rows.length) {
     chartEl.style("display", "none"); d3.select("#daysLegend").html("");
     d3.select("#daysSub").text("Each extreme weekday behind the result");
-    tableEl.html(`<div class="empty">The site hosts day-by-day lists for the two results our stakeholders challenged:
-      NYC subway snow and Chicago 'L' extreme cold. Day lists for other hazards are in the
+    tableEl.html(`<div class="empty">Day lists are available for NYC snow and Chicago 'L' cold; others are in the
       <a href="https://github.com/shruti-chouhan/InformationVizualizationFinalProject/blob/main/Group7_Step2.ipynb">notebook</a>.<br>
       <button data-go="snow">Show NYC subway snow days</button><button data-go="cold">Show Chicago 'L' cold days</button></div>`);
     tableEl.selectAll("button").on("click", function () {
@@ -467,14 +467,14 @@ function drawCommute() {
     return { h, v: r.median_pct, dpy: r.days_per_year, n: r.n_days, worst };
   });
   const biggest = d3.least(cards, d => d.v).h;
-  const words = v => Math.abs(v) < 0.5 ? "About the same as a normal weekday" : `about ${Math.abs(v).toFixed(0)}% ${v < 0 ? "fewer" : "more"} riders than a normal weekday`;
+  const words = v => Math.abs(v) < 0.5 ? "about the same as normal" : `${Math.abs(v).toFixed(0)}% ${v < 0 ? "fewer" : "more"} riders than normal`;
   d3.select("#hazardCards").selectAll(".hcard").data(cards).join("div").attr("class", d => "hcard" + (d.h === biggest ? " big" : ""))
     .html(d => `<p class="h-name">${HAZ_SHORT[d.h]}</p><p class="h-def">${DEF[d.h]}</p>
       <p class="h-num">${Math.abs(d.v) < 0.5 ? "≈ 0%" : fmtPct(d.v, 0)}</p>
-      <p class="h-text">On a typical day: ${words(d.v)}${d.worst != null ? `. Worst day: ${fmtPct(d.worst, 0)}` : ""}.</p>
-      <p class="h-freq">Happens about <b>${d.dpy < 2.5 ? Math.round(d.dpy) : d.dpy.toFixed(0)}</b> weekdays a year</p>`);
+      <p class="h-text">Typical day: ${words(d.v)}${d.worst != null ? `. Worst: ${fmtPct(d.worst, 0)}` : ""}.</p>
+      <p class="h-freq">About <b>${d.dpy < 2.5 ? Math.round(d.dpy) : d.dpy.toFixed(0)}</b> weekdays a year</p>`);
   const c = cards.find(d => d.h === biggest);
-  d3.select("#ruleText").html(`When the forecast daily low is around −1°F or colder (about ${Math.round(c.dpy)} weekdays a year), have a backup plan ready. Otherwise, ride: heat, snow and rain change 'L' ridership by only a few percent.`);
+  d3.select("#ruleText").html(`Forecast low of −1°F or colder (about ${Math.round(c.dpy)} weekdays a year)? Have a backup plan. Otherwise, ride.`);
 }
 
 /* =====================================================================
