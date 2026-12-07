@@ -308,3 +308,12 @@ footer .small { opacity: 0.75; font-size: 12.5px; }
 .ctl-divider::before, .ctl-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .ctl-row { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: flex-end; }
 .ctl-row .check { padding-bottom: 9px; }
+
+/* simple drill-down */
+.drill-step { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 0 0 18px; }
+.lvl { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 13px "Montserrat", sans-serif; flex: none; }
+.lvl-text { font: 700 16px "Montserrat", sans-serif; margin-right: 6px; }
+.card-step { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 700 13px "Montserrat", sans-serif; color: var(--accent); letter-spacing: 0.5px; text-transform: uppercase; }
+.card-step .lvl { width: 22px; height: 22px; font-size: 11px; }
+.card-toggle { margin-top: 12px; }
+.or { color: var(--faint); font-size: 13px; margin: 0 4px; }

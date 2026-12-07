@@ -15,13 +15,13 @@ const CHI_AREAS = ["Central (Loop)", "North Side", "West Side", "South Side"];
 const MIN_DAYS = 5;
 
 const MEASURES = {
-  median:        { label: "% change on a typical bad-weather day", axis: "% change vs. a normal weekday", kind: "pct" },
+  median:        { label: "% change on a typical extreme-weather day", axis: "% change vs. a normal weekday", kind: "pct" },
   mean:          { label: "% change on an average bad-weather day",   axis: "% change vs. a normal weekday", kind: "pct" },
   lost_per_year: { label: "riders lost per year",          axis: "Riders lost per year (fewer riders than normal weekdays)", kind: "riders" },
   pct_of_annual: { label: "share of the year's riders lost", axis: "% of annual ridership lost", kind: "share" },
 };
 
-const state = { preset: "nyc", system: "NYC subway", measure: "lost_per_year", hazard: "Snow ≥2 in", noCal: false, areaMeasure: "lost_per_day" };
+const state = { preset: null, system: "NYC subway", measure: "median", hazard: "Snow ≥2 in", noCal: false, areaMeasure: "mean_pct" };
 const PRESETS = {
   nyc: { system: "NYC subway",   measure: "lost_per_year", hazard: "Snow ≥2 in",   areaMeasure: "lost_per_day" },
   chi: { system: "Chicago rail", measure: "median",        hazard: "Extreme cold", areaMeasure: "mean_pct" },
@@ -261,24 +261,16 @@ function drawDayDots() {
    EXPLORE · controls
    ===================================================================== */
 function initControls() {
-  d3.selectAll("#presetSeg button").on("click", function () {
-    const p = this.dataset.preset; Object.assign(state, PRESETS[p], { preset: p }); renderExplore();
-  });
+  d3.selectAll("#presetSeg button").on("click", function () { const p = this.dataset.preset; Object.assign(state, PRESETS[p], { preset: p }); renderExplore(); });
   d3.selectAll("#systemSeg button").on("click", function () { state.system = this.dataset.system; state.preset = null; renderExplore(); });
-  d3.select("#measureSel").on("change", function () { state.measure = this.value; state.preset = null; renderExplore(); });
-  d3.select("#noCal").on("change", function () { state.noCal = this.checked; state.preset = null; renderExplore(); });
+  d3.selectAll("#measureSeg button").on("click", function () { state.measure = this.dataset.m; state.preset = null; renderExplore(); });
   d3.selectAll("#areaSeg button").on("click", function () { state.areaMeasure = this.dataset.am; drawArea(); syncControls(); });
 }
 function syncControls() {
   d3.selectAll("#presetSeg button").classed("active", function () { return this.dataset.preset === state.preset; });
   d3.selectAll("#systemSeg button").classed("active", function () { return this.dataset.system === state.system; });
+  d3.selectAll("#measureSeg button").classed("active", function () { return this.dataset.m === state.measure; });
   d3.selectAll("#areaSeg button").classed("active", function () { return this.dataset.am === state.areaMeasure; });
-  d3.select("#measureSel").property("value", state.measure);
-  d3.select("#noCal").property("checked", state.noCal);
-  const M = MEASURES[state.measure];
-  const calNote = M.kind === "pct" ? (state.noCal ? "days next to holidays <b>left out</b>" : "all extreme weekdays") : "all extreme weekdays";
-  const presetNote = state.preset ? `<b>${state.preset === "nyc" ? "NYC service &amp; budget" : "Chicago 'L' commute"}</b> view · ` : "Your selection · ";
-  d3.select("#status").html(presetNote + `<b>${SYS_LABEL[state.system]}</b> · ${M.label} · ${calNote} · <b>${HAZ_SHORT[state.hazard]}</b> selected`);
 }
 
 /* value accessor for the overview, given measure + holiday toggle */
@@ -295,9 +287,8 @@ function overviewValue(r) {
 function drawOverview() {
   const { svg, W, H: Ht } = svgFor("overviewChart");
   const M = MEASURES[state.measure], f = fmtBy(M.kind);
-  d3.select("#overviewTitle").text(`Hazard overview: ${SYS_LABEL[state.system]}`);
-  d3.select("#overviewSub").text(M.kind === "pct" ? `${M.label[0].toUpperCase() + M.label.slice(1)}, compared with a normal weekday`
-    : M.kind === "riders" ? "Riders lost in a typical year to each hazard (days per year × riders lost per day)" : "Riders lost in a typical year as a share of the year's ridership");
+  d3.select("#overviewTitle").text(SYS_LABEL[state.system]);
+  d3.select("#overviewSub").text(M.kind === "pct" ? "Typical extreme-weather day vs. a normal weekday" : "Riders lost in a typical year");
 
   const rows = HAZARDS.map(h => {
     const pts = PERIODS.map(p => { const r = H(state.system, h, p); return Object.assign({ h, p, r }, overviewValue(r)); });
@@ -364,8 +355,7 @@ function drawArea() {
   const am = state.areaMeasure, kind = am === "mean_pct" ? "pct" : "riders", f = fmtBy(kind);
   d3.select("#areaTitle").text(`${HAZ_SHORT[state.hazard]} by ${isNYC ? "NYC borough" : "Chicago side ('L' stations)"}`);
   d3.select("#areaSub").text(am === "mean_pct" ? "Average % change vs. a normal weekday" : "Riders lost on an average extreme weekday");
-  d3.select("#areaNote").html((state.system === "Chicago bus" ? "<b>Bus has no area data</b>, so this shows the 'L'. " : "") +
-    "One weather station per city for heat, cold and snow, so areas look alike partly by design. Hatched = fewer than 5 days.");
+  d3.select("#areaNote").html((state.system === "Chicago bus" ? "Bus has no area data, so this shows the 'L'. " : "") + "Hatched = fewer than 5 days. One weather station per city, so areas look alike partly by design.");
 
   const data = areas.flatMap(a => PERIODS.map(p => {
     const r = DATA.area.find(d => d.area === a && d.event === state.hazard && d.period === p);

@@ -7,8 +7,8 @@
   <meta name="description" content="How extreme heat, cold, snow and heavy rain relate to subway, 'L' and bus ridership in New York City and Chicago, 2017–2025.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/d3.v7.min.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/d3.v7.min.js?v=7.9"></script>
 </head>
 <body>
 
@@ -49,14 +49,13 @@
 <!-- ============ 1. AUTHORED STORY ============ -->
 <section id="claim" class="section">
   <p class="label">① THE CLAIM</p>
-  <h2>Three views that make the case</h2>
+  <h2>Three charts, one point</h2>
 
   <article class="story-step">
     <div class="story-text">
       <p class="step-num">01</p>
       <h3>The gap that matters is the one COVID left</h3>
-      <p>Ridership collapsed in 2020 and still hasn't recovered: the NYC subway was at about <strong>74%</strong> of its 2019 level in 2025.</p>
-      <p class="notice"><span>What to notice</span> Shaded 2020–21 is left out of all weather comparisons. CTA changed how it counts in 2025, so Chicago's 2025 lines aren't comparable.</p>
+      <p class="notice"><span>What to notice</span> NYC subway is still at <strong>74%</strong> of 2019. Shaded years are left out of the weather analysis.</p>
     </div>
     <figure class="chart-card">
       <figcaption><h4>Weekday ridership relative to 2019, by month</h4><p class="sub">Average weekday ridership, 2019 average = 100</p></figcaption>
@@ -69,8 +68,7 @@
     <div class="story-text">
       <p class="step-num">02</p>
       <h3>Next to that gap, weather's yearly toll is tiny</h3>
-      <p>Add up the riders missing on every bad-weather day and it comes to about a tenth of one percent of the subway's year.</p>
-      <p class="notice"><span>What to notice</span> The weather bars barely show; the bottom bar is the riders still missing since 2019. Chicago is similar: at most 0.14%.</p>
+      <p class="notice"><span>What to notice</span> Each weather type costs about 0.1% of a year's riders or less. COVID's gap is <strong>26%</strong>.</p>
     </div>
     <figure class="chart-card">
       <figcaption><h4>Riders lost in a typical year vs. riders still missing since COVID</h4><p class="sub">NYC subway, % of annual weekday ridership</p></figcaption>
@@ -83,8 +81,7 @@
     <div class="story-text">
       <p class="step-num">03</p>
       <h3>But a bad day is still a bad day</h3>
-      <p>Snow empties the NYC subway by about <strong>30%</strong>; deep cold empties the Chicago 'L' by about <strong>18%</strong>. Heat and rain: only a few percent.</p>
-      <p class="notice"><span>What to notice</span> Hollow dots rest on fewer than 5 days, too few to say. "Fewer riders" doesn't say why: people may have stayed home, or service may have been cut.</p>
+      <p class="notice"><span>What to notice</span> Deep cold empties the Chicago 'L' by <strong>18%</strong>. Heat and rain: a few percent. Hollow = too few days.</p>
     </div>
     <figure class="chart-card">
       <figcaption><h4>Ridership on a typical extreme-weather weekday, 2022–25</h4><p class="sub">Median % change vs. a normal weekday (same weekday, same month)</p></figcaption>
@@ -94,80 +91,58 @@
   </article>
 
   <div class="callout">
-    <h3>So has weather's bite changed since COVID? Mostly, we can't tell.</h3>
-    <ul>
-      <li><strong>NYC heat:</strong> 2–3% fewer riders since COVID (none before), but the periods overlap too much to call it a change.</li>
-      <li><strong>Chicago cold:</strong> the average looks milder (−31% → −23%) only because of two 2019 polar-vortex closures; the typical day is −18% in both.</li>
-      <li><strong>NYC snow:</strong> only 2 snow weekdays since 2022, too few to compare.</li>
-    </ul>
-    <p><a href="#explore">Test it yourself →</a></p>
+    <h3>Has weather's effect changed since COVID? Mostly, we can't tell.</h3>
+    <p>Too few extreme days, and "fewer riders" can mean people stayed home or service was cut. <a href="#explore">Explore it yourself →</a></p>
   </div>
 </section>
 
 <!-- ============ 2. INTERACTIVE EXPLORATION ============ -->
 <section id="explore" class="section">
   <p class="label">② EXPLORE THE DATA</p>
-  <h2>Test the claim on your own slice of the data</h2>
-  <p class="intro">Pick a quick view or your own settings, then click a weather type to see it by area and day by day. <a href="#definitions">Definitions and limits</a></p>
+  <h2>Drill down</h2>
+  <p class="intro">Pick a system, click a weather type, then see it by area and day by day. <a href="#definitions">Definitions</a></p>
 
-  <div class="controls" role="group" aria-label="Exploration controls">
-    <div class="ctl-block">
-      <p class="ctl-step"><span>A</span> Quick views: one click sets everything for a stakeholder</p>
-      <div class="presets" id="presetSeg">
-        <button data-preset="nyc"><b>NYC service &amp; budget</b><small>Alex's view: NYC subway, riders lost per year</small></button>
-        <button data-preset="chi"><b>Chicago 'L' commute</b><small>Shirley's view: Chicago trains, change on a typical day</small></button>
-      </div>
+  <div class="drill-step"><span class="lvl">1</span><span class="lvl-text">Pick a system</span>
+    <div class="seg" id="systemSeg">
+      <button data-system="NYC subway">NYC subway</button>
+      <button data-system="Chicago rail">Chicago 'L' (rail)</button>
+      <button data-system="Chicago bus">Chicago bus</button>
     </div>
-    <div class="ctl-divider"><span>or choose your own</span></div>
-    <div class="ctl-block">
-      <div class="ctl-row">
-        <div class="control">
-          <p class="ctl-step"><span>B</span> Which transit system?</p>
-          <div class="seg" id="systemSeg">
-            <button data-system="NYC subway">NYC subway</button>
-            <button data-system="Chicago rail">Chicago 'L' (rail)</button>
-            <button data-system="Chicago bus">Chicago bus</button>
-          </div>
-        </div>
-        <div class="control">
-          <p class="ctl-step"><label for="measureSel"><span>C</span> Show the weather's effect as…</label></p>
-          <select id="measureSel">
-            <option value="median">% change on a typical bad-weather day</option>
-            <option value="mean">% change on an average bad-weather day (with range)</option>
-            <option value="lost_per_year">Riders lost per year</option>
-            <option value="pct_of_annual">Share of the year's riders lost</option>
-          </select>
-        </div>
-        <div class="control">
-          <p class="ctl-step"><span>D</span> Optional check</p>
-          <label class="check"><input type="checkbox" id="noCal"> Leave out days next to holidays</label>
-        </div>
-      </div>
+    <span class="or">or a preset</span>
+    <div class="seg" id="presetSeg">
+      <button data-preset="nyc">NYC budget</button>
+      <button data-preset="chi">Chicago commute</button>
     </div>
   </div>
-  <p class="status" id="status" aria-live="polite"></p>
 
   <div class="grid2">
     <figure class="chart-card">
+      <p class="card-step"><span class="lvl">2</span> Click a weather type</p>
       <figcaption><h4 id="overviewTitle">Hazard overview</h4><p class="sub" id="overviewSub"></p></figcaption>
+      <div class="seg small card-toggle" id="measureSeg">
+        <button data-m="median">% change</button>
+        <button data-m="lost_per_year">Riders lost per year</button>
+      </div>
       <div class="legend" id="overviewLegend"></div>
       <div id="overviewChart" class="chart" role="img" aria-label="Dumbbell chart comparing 2017–19 and 2022–25 for each weather hazard"></div>
-      <p class="hint">Click a row to select it. Hollow = fewer than 5 days. Whiskers (average-day measure only) show the range, where there are 8+ weather episodes.</p>
+      <p class="hint">Hollow = fewer than 5 days, too few to say.</p>
     </figure>
 
     <figure class="chart-card">
+      <p class="card-step"><span class="lvl">3</span> By area</p>
       <figcaption><h4 id="areaTitle">By area</h4><p class="sub" id="areaSub"></p></figcaption>
-      <div class="area-toggle seg small" id="areaSeg">
+      <div class="seg small card-toggle" id="areaSeg">
         <button data-am="mean_pct">% change</button>
-        <button data-am="lost_per_day">Riders lost per weekday</button>
+        <button data-am="lost_per_day">Riders lost per day</button>
       </div>
       <div class="legend" id="areaLegend"></div>
       <div id="areaChart" class="chart" role="img" aria-label="Bar chart of ridership change by borough or Chicago side"></div>
-      <p class="hint" id="areaNote">One weather station per city for heat, cold and snow, so areas look alike partly by design.</p>
+      <p class="hint" id="areaNote"></p>
     </figure>
   </div>
 
   <figure class="chart-card wide" id="daysCard">
+    <p class="card-step"><span class="lvl">4</span> Day by day</p>
     <figcaption><h4 id="daysTitle">Day by day</h4><p class="sub" id="daysSub"></p></figcaption>
     <div class="legend" id="daysLegend"></div>
     <div id="daysChart" class="chart short"></div>
@@ -179,7 +154,7 @@
 <section id="commute" class="section">
   <p class="label">③ FOR A CHICAGO 'L' RIDER</p>
   <h2>When should I have a backup plan?</h2>
-  <p class="intro">For a daily 'L' rider to the Loop. Chicago 'L' data, 2022–25.</p>
+  <p class="intro">Chicago 'L', 2022–25.</p>
   <div class="hazard-cards" id="hazardCards"></div>
   <div class="rule">
     <p class="rule-label">RULE OF THUMB</p>
@@ -190,8 +165,7 @@
   <div class="grid2 align">
     <div class="story-text">
       <h3>Is the bus a better backup?</h3>
-      <p>Not really. On the same snow and cold days, bus ridership fell 3–5 points more than the 'L'. Buses may be delayed in snow, but our data can't show that.</p>
-      <p class="notice"><span>What to notice</span> Left of zero = the bus dropped more. Dark lines show the range; faded bars have too few episodes for one.</p>
+      <p class="notice"><span>What to notice</span> No. On snow and cold days the bus fell 3–5 points more than the 'L' (bars left of zero).</p>
     </div>
     <figure class="chart-card">
       <figcaption><h4>Bus minus 'L', on the same extreme-weather days</h4><p class="sub">Average difference in % change vs. a normal weekday (percentage points)</p></figcaption>
@@ -305,13 +279,13 @@
     <thead><tr><th>#</th><th>Must-have</th><th>Status</th><th>Where / notes</th></tr></thead>
     <tbody>
       <tr><td>M1</td><td>Scale headline and hazard overview with n; small samples marked</td><td><span class="ok">Met</span></td><td>Opening headline and stat tiles; <a href="#explore">hazard overview</a> with n on every row; hollow markers for fewer than 5 days.</td></tr>
-      <tr><td>M2</td><td>Period comparison with "can't tell" labeling</td><td><span class="ok">Met</span></td><td>Both periods on every row; "too few days" labels; "can't tell" box in the story.</td></tr>
-      <tr><td>M3</td><td>Annual impact panel beside the trend, 2025 CTA counts shaded</td><td><span class="ok">Met</span></td><td>Story views 1 and 2; "Riders lost per year" and "Share of annual ridership" measures in Explore.</td></tr>
+      <tr><td>M2</td><td>Period comparison with "can't tell" labeling</td><td><span class="ok">Met</span></td><td>Both periods on every row; hollow "too few days" markers; "can't tell" box in the story.</td></tr>
+      <tr><td>M3</td><td>Annual impact panel beside the trend, 2025 CTA counts shaded</td><td><span class="ok">Met</span></td><td>Story views 1 and 2; "Riders lost per year" switch in the explorer.</td></tr>
       <tr><td>M4</td><td>Area breakdown in % and riders, with weather-station caveat</td><td><span class="ok">Met</span></td><td>"By area" view with a % / riders toggle and the caveat beside it.</td></tr>
       <tr><td>M5</td><td>Chicago trains view in plain language, with rule of thumb</td><td><span class="ok">Met</span></td><td><a href="#commute">Chicago commute</a> section, built from the data, with the bus comparison.</td></tr>
       <tr><td>M6</td><td>Day-level drill-down</td><td><span class="part">Partly met</span></td><td>Day lists for NYC snow and Chicago 'L' cold, the two results stakeholders challenged. Others stay in the notebook; the full table (~300 MB) is too large to host.</td></tr>
       <tr><td>M7</td><td>Definitions and limits reachable from every view</td><td><span class="ok">Met</span></td><td><a href="#definitions">Definitions and limits</a> on the Data page, linked from the explorer.</td></tr>
-      <tr><td>M8</td><td>Presets and system selector</td><td><span class="ok">Met</span></td><td>"NYC service &amp; budget" and "Chicago 'L' commute" presets; system buttons.</td></tr>
+      <tr><td>M8</td><td>Presets and system selector</td><td><span class="ok">Met</span></td><td>System switch plus "NYC budget" and "Chicago commute" presets.</td></tr>
       <tr><td>M9</td><td>Plain language throughout</td><td><span class="ok">Met</span></td><td>Plain labels ("typical day", "fewer riders") and a "what to notice" note on each view.</td></tr>
     </tbody>
   </table>
@@ -319,7 +293,8 @@
   <h3>Changes from the requirements, and why</h3>
   <ul>
     <li><strong>Small samples:</strong> hatched on bars as planned, hollow on dots (hatching doesn't read on dots).</li>
-    <li><strong>Nice-to-haves built:</strong> holiday-days toggle (N1, partial) and bus-vs.-'L' chart (N3). Not built: N2, N4–N6.</li>
+    <li><strong>Simpler explorer:</strong> the mean/range view and holiday toggle (N1) were cut to keep one drill-down path; both checks remain in the notebook.</li>
+    <li><strong>Nice-to-haves:</strong> bus-vs.-'L' chart (N3) built; N2, N4–N6 not built.</li>
     <li><strong>Monthly trend</strong> is read from the notebook's P2 chart; its 2025 averages match the notebook (74, 82, 60).</li>
   </ul>
 </section>
@@ -337,6 +312,6 @@
 </footer>
 
 <div id="tooltip" class="tooltip" role="tooltip"></div>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>
