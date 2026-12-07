@@ -13,6 +13,20 @@ How extreme heat, cold, snow and heavy rain relate to transit ridership in New Y
 | `data/raw/` | Cached downloads (NOAA, MTA, CTA). Not in git. |
 | `data/clean/` | Cleaned and joined tables, result tables, and `cleaning_log_all_sources.csv`. Not in git. |
 
+## Website
+
+Live at **https://shruti-chouhan.github.io/InformationVizualizationFinalProject/**
+
+| File | What it is |
+|---|---|
+| `index.html` | The data story: Story (claim, explore, Chicago commute), Data, Analysis (takeaways, requirements check) |
+| `css/style.css` | Page design |
+| `js/main.js` | All charts, built with D3 (7 views) and the interactions |
+| `js/d3.v7.min.js` | D3 v7.9.0, bundled so the site doesn't depend on a CDN |
+| `data/` | Processed tables the site loads (see `data/README.md`) |
+
+To view locally, serve the folder (for example `python -m http.server`) and open `http://localhost:8000`; opening `index.html` straight from disk blocks the data loading.
+
 ## Data sources
 
 - **NYC MTA Subway Hourly Ridership:** NY Open Data `t69i-h2me` (2017–19), `wujg-7c2s` (2020–24), `5wq4-mkjj` (2025+), plus the station list `39hk-dx4f`

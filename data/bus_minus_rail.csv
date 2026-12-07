@@ -1,0 +1,9 @@
+event,period,n_days,n_episodes,median_diff,mean_diff,low,high
+Extreme heat,2017–19,12,10,-0.1,-0.7,-2.8,1.0
+Extreme heat,2022–25,21,13,-0.7,1.4,-2.0,5.5
+Extreme cold,2017–19,7,5,-3.8,-3.6,,
+Extreme cold,2022–25,7,6,-4.4,-3.8,,
+Snow ≥2 in,2017–19,9,8,-3.8,-5.3,-7.8,-2.4
+Snow ≥2 in,2022–25,13,12,-2.3,-3.4,-6.0,-1.3
+Heavy rain ≥1 in,2017–19,23,20,-2.2,-2.4,-3.7,-1.2
+Heavy rain ≥1 in,2022–25,14,14,-2.5,-1.0,-3.1,1.2
