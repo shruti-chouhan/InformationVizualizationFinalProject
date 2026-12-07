@@ -93,17 +93,35 @@ Promise.all([
 ]).then(([hazard, area, days, trend, br]) => {
   DATA = { hazard, area, days, trend, br };
   initControls();
-  renderAll();
+  route();
   let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderAll, 150); });
 }).catch(err => {
   document.querySelectorAll(".chart").forEach(el => el.innerHTML = `<p class="empty">Could not load the data files (${err}). If you opened index.html directly from disk, view the site through GitHub Pages or a local web server instead.</p>`);
 });
 
 function renderAll() {
+  if (!document.getElementById("story").classList.contains("active")) return;   // charts live on the Story page
   drawTrend(); drawScale(); drawDayDots();
   renderExplore();
   drawCommute(); drawBusRail();
 }
+
+/* ---------- menu: three pages (Story, Data, Analysis) ---------- */
+const PAGES = ["story", "data", "analysis"];
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || "story";
+  const el = document.getElementById(h);
+  const page = PAGES.includes(h) ? h : (el && el.closest(".page") ? el.closest(".page").id : "story");
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === page));
+  document.querySelectorAll(".tab").forEach(t => { t.classList.toggle("active", t.dataset.tab === page); t.setAttribute("aria-selected", t.dataset.tab === page); });
+  document.title = { story: "Story", data: "Data", analysis: "Analysis" }[page] + " · Urban Transit and Extreme Weather · Group 7";
+  hideTip();
+  if (page === "story" && DATA.hazard) renderAll();
+  if (PAGES.includes(h)) window.scrollTo({ top: 0, behavior: "instant" });
+  else if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+window.addEventListener("hashchange", route);
+route();
 function renderExplore() { syncControls(); drawOverview(); drawArea(); drawDays(); }
 
 const H = (sys, ev, per) => DATA.hazard.find(d => d.system === sys && d.event === ev && d.period === per);
@@ -113,7 +131,7 @@ const H = (sys, ev, per) => DATA.hazard.find(d => d.system === sys && d.event ==
    ===================================================================== */
 function drawTrend() {
   const { svg, W, H: Ht } = svgFor("trendChart");
-  const m = { t: 14, r: 92, b: 44, l: 52 };
+  const m = { t: 14, r: 104, b: 44, l: 52 };
   const parse = d3.timeParse("%Y-%m");
   const series = SYSTEMS.map(s => ({ system: s, values: DATA.trend.filter(d => d.system === s).map(d => ({ date: parse(d.month), v: d.index_2019 })) }));
   const x = d3.scaleTime().domain([parse("2017-01"), parse("2025-12")]).range([m.l, W - m.r]);
@@ -126,7 +144,7 @@ function drawTrend() {
   ];
   svg.append("g").selectAll("rect").data(bands).join("rect")
     .attr("x", d => x(d.a)).attr("width", d => x(d.b) - x(d.a)).attr("y", m.t).attr("height", Ht - m.b - m.t)
-    .attr("fill", "#ffffff").attr("fill-opacity", 0.05);
+    .attr("fill", "#6f6981").attr("fill-opacity", 0.09);
   svg.append("g").selectAll("text").data(bands).join("text").attr("class", "annot")
     .attr("x", d => x(d.a) + 6).attr("y", m.t + 14).text(d => d.label)
     .style("font-size", W < 600 ? "10px" : "11.5px");
@@ -137,7 +155,7 @@ function drawTrend() {
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6));
   svg.append("text").attr("class", "axis-title").attr("transform", "rotate(-90)").attr("x", -(m.t + (Ht - m.b)) / 2).attr("y", 14).attr("text-anchor", "middle").text("Index (2019 average = 100)");
   svg.append("text").attr("class", "axis-title").attr("x", (m.l + W - m.r) / 2).attr("y", Ht - 6).attr("text-anchor", "middle").text("Month");
-  svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(100)).attr("y2", y(100)).attr("stroke", "#c9c3d9").attr("stroke-dasharray", "4 4").attr("stroke-opacity", 0.7);
+  svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(100)).attr("y2", y(100)).attr("stroke", "#6f6981").attr("stroke-dasharray", "4 4");
 
   const line = d3.line().x(d => x(d.date)).y(d => y(d.v)).curve(d3.curveMonotoneX);
   svg.append("g").selectAll("path").data(series).join("path")
@@ -146,13 +164,13 @@ function drawTrend() {
   // direct end labels, nudged apart
   const ends = series.map(s => ({ system: s.system, v: s.values[s.values.length - 1].v, y: y(s.values[s.values.length - 1].v) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
-  svg.append("g").selectAll("text").data(ends).join("text").attr("class", "val")
-    .attr("x", W - m.r + 6).attr("y", d => d.y + 4).attr("fill", d => SYS_COLOR[d.system]).style("fill", d => SYS_COLOR[d.system])
-    .text(d => SYS_LABEL[d.system].replace(" (rail)", ""));
+  const endG = svg.append("g").selectAll("g").data(ends).join("g").attr("transform", d => `translate(${W - m.r + 8},${d.y})`);
+  endG.append("circle").attr("r", 4).attr("fill", d => SYS_COLOR[d.system]);
+  endG.append("text").attr("class", "val").attr("x", 8).attr("y", 4).text(d => SYS_LABEL[d.system].replace(" (rail)", ""));
 
   // hover crosshair
   const focus = svg.append("g").style("display", "none");
-  focus.append("line").attr("y1", m.t).attr("y2", Ht - m.b).attr("stroke", "#c9c3d9").attr("stroke-opacity", 0.5);
+  focus.append("line").attr("y1", m.t).attr("y2", Ht - m.b).attr("stroke", "#6f6981").attr("stroke-opacity", 0.6);
   const dots = focus.selectAll("circle").data(series).join("circle").attr("r", 4).attr("fill", d => SYS_COLOR[d.system]).attr("stroke", css("--card")).attr("stroke-width", 2);
   const bis = d3.bisector(d => d.date).center;
   svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", Ht - m.t - m.b).attr("fill", "transparent")
@@ -167,7 +185,7 @@ function drawTrend() {
     })
     .on("mouseleave", () => { focus.style("display", "none"); hideTip(); });
 
-  legend("trendLegend", SYSTEMS.map(s => ({ label: SYS_LABEL[s], color: SYS_COLOR[s], cls: "line" })).concat([{ label: "2019 level (100)", color: "#c9c3d9", cls: "line" }]));
+  legend("trendLegend", SYSTEMS.map(s => ({ label: SYS_LABEL[s], color: SYS_COLOR[s], cls: "line" })).concat([{ label: "2019 level (100)", color: "#6f6981", cls: "line" }]));
 }
 
 /* =====================================================================
@@ -218,7 +236,7 @@ function drawDayDots() {
   const x = d3.scaleLinear().domain([-35, 5]).range([m.l, W - m.r]);
 
   svg.append("g").selectAll("rect").data(HAZARDS).join("rect").attr("x", m.l).attr("width", W - m.l - m.r)
-    .attr("y", d => y0(d)).attr("height", y0.bandwidth()).attr("fill", (d, i) => i % 2 ? "transparent" : "rgba(255,255,255,0.025)");
+    .attr("y", d => y0(d)).attr("height", y0.bandwidth()).attr("fill", (d, i) => i % 2 ? "transparent" : "#f8f7fb");
   svg.append("g").attr("class", "grid").attr("transform", `translate(0,${Ht - m.b})`).call(d3.axisBottom(x).ticks(W < 600 ? 4 : 8).tickSize(-(Ht - m.b - m.t)).tickFormat(""));
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${Ht - m.b})`).call(d3.axisBottom(x).ticks(W < 600 ? 4 : 8).tickFormat(tickFmt("pct")));
   svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", Ht - m.b);
@@ -236,7 +254,7 @@ function drawDayDots() {
     .attr("x", d => d.v < -3 ? x(d.v) - 10 : x(Math.max(d.v, 0)) + 10).attr("y", 4).attr("text-anchor", d => d.v < -3 ? "end" : "start")
     .text(d => fmtPct(d.v) + (d.n < MIN_DAYS ? ` (${d.n} days)` : ""));
 
-  legend("dayLegend", SYSTEMS.map(s => ({ label: SYS_LABEL[s], color: SYS_COLOR[s] })).concat([{ label: "Fewer than 5 days: too few to say", color: "#c9c3d9", cls: "hollow" }]));
+  legend("dayLegend", SYSTEMS.map(s => ({ label: SYS_LABEL[s], color: SYS_COLOR[s] })).concat([{ label: "Fewer than 5 days: too few to say", color: "#4a4458", cls: "hollow" }]));
 }
 
 /* =====================================================================
@@ -306,7 +324,7 @@ function drawOverview() {
   row.append("text").attr("class", "row-sub").attr("x", W - m.r + 10).attr("y", y.bandwidth() / 2 + 4)
     .text(d => `${d.pts[0].r.days_per_year.toFixed(1)} → ${d.pts[1].r.days_per_year.toFixed(1)} /yr`);
   const yy = { "2017–19": y.bandwidth() * 0.36, "2022–25": y.bandwidth() * 0.64 };
-  row.append("line").attr("x1", d => x(d.pts[0].v)).attr("x2", d => x(d.pts[1].v)).attr("y1", yy["2017–19"]).attr("y2", yy["2022–25"]).attr("stroke", "#8f87a6").attr("stroke-width", 1.5).attr("stroke-dasharray", "2 3");
+  row.append("line").attr("x1", d => x(d.pts[0].v)).attr("x2", d => x(d.pts[1].v)).attr("y1", yy["2017–19"]).attr("y2", yy["2022–25"]).attr("stroke", "#9a94a8").attr("stroke-width", 1.5).attr("stroke-dasharray", "2 3");
 
   const pt = svg.append("g").selectAll("g").data(rows.flatMap(r => r.pts)).join("g").attr("transform", d => `translate(0,${y(d.h) + yy[d.p]})`);
   pt.filter(d => d.lo != null).append("line").attr("x1", d => x(d.lo)).attr("x2", d => x(d.hi)).attr("stroke", d => PER_COLOR[d.p]).attr("stroke-width", 2).attr("stroke-opacity", 0.75);
@@ -332,7 +350,7 @@ function drawOverview() {
 
   legend("overviewLegend", [
     { label: "2017–19", color: PER_COLOR["2017–19"] }, { label: "2022–25", color: PER_COLOR["2022–25"] },
-    { label: "Fewer than 5 days", color: "#c9c3d9", cls: "hollow" }]);
+    { label: "Fewer than 5 days", color: "#4a4458", cls: "hollow" }]);
 }
 
 /* =====================================================================
@@ -478,26 +496,10 @@ function drawBusRail() {
     .attr("fill", d => PER_COLOR[d.period]).attr("fill-opacity", d => d.low == null ? 0.35 : 1).attr("stroke", d => PER_COLOR[d.period])
     .on("mousemove", (ev, d) => showTip(ev, `<div class="tt-title">${HAZ_SHORT[d.event]} · ${d.period}</div><div class="tt-row">Bus minus 'L', average: <b>${fmtPts(d.mean_diff)}</b></div><div class="tt-row">Typical day (median): ${fmtPts(d.median_diff)}</div><div class="tt-row">${d.n_days} shared days · ${d.n_episodes} episodes</div>${d.low != null ? `<div class="tt-row">Range: ${fmtPts(d.low)} to ${fmtPts(d.high)}</div>` : '<div class="tt-warn">No range: fewer than 8 separate episodes</div>'}`))
     .on("mouseleave", hideTip);
-  g.filter(d => d.low != null).append("line").attr("x1", d => x(d.low)).attr("x2", d => x(d.high)).attr("y1", y1.bandwidth() / 2).attr("y2", y1.bandwidth() / 2).attr("stroke", "#f4f1fa").attr("stroke-width", 1.4);
+  g.filter(d => d.low != null).append("line").attr("x1", d => x(d.low)).attr("x2", d => x(d.high)).attr("y1", y1.bandwidth() / 2).attr("y2", y1.bandwidth() / 2).attr("stroke", "#1c1827").attr("stroke-width", 1.6);
   g.append("text").attr("class", "val").style("font-size", "10.5px").attr("y", y1.bandwidth() / 2 + 4)
     .attr("x", d => d.mean_diff < 0 ? x(Math.min(d.mean_diff, d.low ?? 0)) - 5 : x(Math.max(d.mean_diff, d.high ?? 0)) + 5)
     .attr("text-anchor", d => d.mean_diff < 0 ? "end" : "start").text(d => (d.mean_diff < 0 ? MINUS : "+") + Math.abs(d.mean_diff).toFixed(1));
   legend("brLegend", [{ label: "2017–19", color: PER_COLOR["2017–19"], cls: "box" }, { label: "2022–25", color: PER_COLOR["2022–25"], cls: "box" },
-    { label: "White line: range (8+ episodes)", color: "#f4f1fa", cls: "line" }, { label: "Faded: no range", color: "#8f87a6", cls: "box" }]);
+    { label: "Dark line: range (8+ episodes)", color: "#1c1827", cls: "line" }, { label: "Faded: no range", color: "#8f87a6", cls: "box" }]);
 }
-
-/* highlight the menu item for the part of the page in view */
-(function navSpy() {
-  const groups = [["story", ["story", "explore", "commute", "top"]], ["data", ["data"]], ["analysis", ["takeaways", "requirements"]]];
-  const links = d3.selectAll(".topnav a[data-nav]");
-  function update() {
-    let current = "story";
-    document.querySelectorAll("header.hero, main > section").forEach(sec => {
-      if (sec.getBoundingClientRect().top < window.innerHeight * 0.35) {
-        const g = groups.find(([, ids]) => ids.includes(sec.id)); if (g) current = g[0];
-      }
-    });
-    links.classed("active", function () { return this.dataset.nav === current; });
-  }
-  window.addEventListener("scroll", update, { passive: true }); update();
-})();

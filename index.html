@@ -12,15 +12,18 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="Sections">
-  <a class="brand" href="#top">Urban Transit &amp; Extreme Weather</a>
-  <a href="#story" data-nav="story">Story</a>
-  <a href="#data" data-nav="data">Data</a>
-  <a href="#takeaways" data-nav="analysis">Analysis</a>
+<nav class="topnav" aria-label="Main menu">
+  <a class="brand" href="#story"><span class="badge">G7</span><span class="brand-text">Urban Transit &amp; Extreme Weather</span></a>
+  <div class="tabs" role="tablist">
+    <a href="#story" class="tab" data-tab="story" role="tab"><span class="tab-num">1</span>Story</a>
+    <a href="#data" class="tab" data-tab="data" role="tab"><span class="tab-num">2</span>Data</a>
+    <a href="#analysis" class="tab" data-tab="analysis" role="tab"><span class="tab-num">3</span>Analysis</a>
+  </div>
 </nav>
 
 <!-- ============ HERO: the main claim, readable before any interaction ============ -->
-<header class="hero" id="top">
+<div class="page" id="story">
+<header class="hero">
   <p class="label">GROUP 7 · INTERACTIVE DATA STORY</p>
   <h1>Urban Transit and Extreme Weather</h1>
   <p class="claim">Extreme weather barely moves a year of transit ridership. <strong>The pandemic still does.</strong></p>
@@ -35,12 +38,18 @@
   </div>
   <p class="byline">Hannah Alexander · Shruti Chouhan · Daniel Grasmeder · Information Visualization, Fall 2026</p>
 </header>
+<div class="subnav" aria-label="Story sections">
+  <span class="subnav-label">In this story</span>
+  <a href="#claim">① The claim</a>
+  <a href="#explore">② Explore the data</a>
+  <a href="#commute">③ For a Chicago 'L' rider</a>
+</div>
 
-<main>
+<main class="pg">
 
 <!-- ============ 1. AUTHORED STORY ============ -->
-<section id="story" class="section">
-  <p class="label">STORY · PART 1 OF 3: THE CLAIM</p>
+<section id="claim" class="section">
+  <p class="label">① THE CLAIM</p>
   <h2>Three views that make the case</h2>
 
   <article class="story-step">
@@ -97,13 +106,13 @@
       <li><strong>Chicago cold:</strong> the average drop looks smaller since COVID (−31% → −23%), but two polar-vortex closure days in January 2019 drive the older average. On a typical day the drop is about −18% in both periods.</li>
       <li><strong>NYC snow:</strong> only 2 snow weekdays since 2022, too few to compare.</li>
     </ul>
-    <p>Test these claims yourself below.</p>
+    <p><a href="#explore">Test these claims yourself in the explorer →</a></p>
   </div>
 </section>
 
 <!-- ============ 2. INTERACTIVE EXPLORATION ============ -->
 <section id="explore" class="section">
-  <p class="label">STORY · PART 2 OF 3: EXPLORE</p>
+  <p class="label">② EXPLORE THE DATA</p>
   <h2>Test the claim on your own slice of the data</h2>
   <p class="intro">Start from a preset or set your own filters. Click any hazard row to see it broken down by area and, where we have them, day by day.
     <a href="#definitions">Definitions and limits</a> apply to every view.</p>
@@ -169,7 +178,7 @@
 
 <!-- ============ 3. CHICAGO COMMUTE (plain-language end-user view) ============ -->
 <section id="commute" class="section">
-  <p class="label">STORY · PART 3 OF 3: FOR A CHICAGO 'L' RIDER</p>
+  <p class="label">③ FOR A CHICAGO 'L' RIDER</p>
   <h2>When should I have a backup plan?</h2>
   <p class="intro">This view answers one question for someone who rides the 'L' to the Loop every weekday. It uses Chicago 'L' rail data from 2022–25 only.</p>
   <div class="hazard-cards" id="hazardCards"></div>
@@ -184,7 +193,7 @@
       <h3>Is the bus a better backup?</h3>
       <p>Not really. On the same snow and cold days, Chicago bus ridership fell more than 'L' ridership: about 2–4 points more on a typical day, and 3–5 points more on average.
         That may be because buses get stuck in snow and are delayed or cancelled, but our data can't show that.</p>
-      <p class="notice"><span>What to notice</span> Bars to the left of zero mean the bus dropped more than the 'L' on the same days. Snow shows a gap in both periods. White lines show the range from resampling weather episodes; faded bars have no range because they rest on fewer than 8 separate episodes.</p>
+      <p class="notice"><span>What to notice</span> Bars to the left of zero mean the bus dropped more than the 'L' on the same days. Snow shows a gap in both periods. Dark lines show the range from resampling weather episodes; faded bars have no range because they rest on fewer than 8 separate episodes.</p>
     </div>
     <figure class="chart-card">
       <figcaption><h4>Bus minus 'L', on the same extreme-weather days</h4><p class="sub">Average difference in % change vs. a normal weekday (percentage points)</p></figcaption>
@@ -194,10 +203,19 @@
   </div>
 </section>
 
-<!-- ============ 4. ABOUT THE DATA ============ -->
-<section id="data" class="section prose">
-  <p class="label">DATA</p>
-  <h2>Where the numbers come from</h2>
+<a class="next" href="#data">Next: where the data comes from →</a>
+</main>
+</div>
+
+<!-- ============ DATA PAGE ============ -->
+<div class="page" id="data">
+<header class="page-head">
+  <p class="label">2 · DATA</p>
+  <h1>Where the numbers come from</h1>
+  <p class="lede">Three public datasets, cleaned and joined into one table of daily ridership and weather for New York City and Chicago, 2017–2025.</p>
+</header>
+<main class="pg">
+<section id="about" class="section prose">
 
   <div class="cols3">
     <div class="src">
@@ -249,10 +267,20 @@
   </details>
 </section>
 
-<!-- ============ 5. ANALYSIS AND TAKEAWAYS ============ -->
+<a class="next" href="#analysis">Next: what it all means →</a>
+</main>
+</div>
+
+<!-- ============ ANALYSIS PAGE ============ -->
+<div class="page" id="analysis">
+<header class="page-head">
+  <p class="label">3 · ANALYSIS</p>
+  <h1>What the data means</h1>
+  <p class="lede">Our conclusions, what the data can't tell us, and how the site measures up against our requirements document.</p>
+</header>
+<main class="pg">
 <section id="takeaways" class="section prose">
-  <p class="label">ANALYSIS · TAKEAWAYS</p>
-  <h2>What the data means</h2>
+  <h2>Takeaways</h2>
   <div class="take-grid">
     <div class="take"><p class="t-num">1</p><p><strong>Weather is a small yearly cost.</strong> The largest yearly weather toll was 0.33% of NYC subway rides (snow, 2017–19). Since COVID, no hazard in any system costs more than 0.14%. The post-COVID ridership gap, about 26% for the NYC subway, is a far bigger story.</p></div>
     <div class="take"><p class="t-num">2</p><p><strong>Single days can be big.</strong> NYC snow weekdays were about 30% emptier in 2017–19, and the four biggest drops were the four storms of 7.6 inches or more. Chicago's extreme cold leaves the 'L' about 18% emptier on a typical day.</p></div>
@@ -272,8 +300,7 @@
 
 <!-- ============ 6. REQUIREMENTS CHECK ============ -->
 <section id="requirements" class="section prose">
-  <p class="label">ANALYSIS · REQUIREMENTS CHECK</p>
-  <h2>How this site meets our requirements document</h2>
+    <h2>How this site meets our requirements document</h2>
   <p>Our <a href="Group7_Step3_Requirements_Document.html">requirements document</a> set the main claim (C1: weather's effect on annual ridership is small next to the recovery gap),
     the default view (a scale headline above a hazard overview, with two presets) and the must-have features below.
     Its acceptance test was that each stakeholder can answer their own question in about two minutes:
@@ -302,8 +329,9 @@
     <li><strong>The monthly trend</strong> (story view 1) is read from the notebook's P2 chart at whole-number precision. Its 2025 averages match the notebook's printed values (NYC 74, Chicago bus 82, Chicago rail 60).</li>
   </ul>
 </section>
-
+<a class="next" href="#story">Back to the story ↑</a>
 </main>
+</div>
 
 <footer>
   <p><strong>Urban Transit and Extreme Weather</strong> · Group 7: Hannah Alexander, Shruti Chouhan, Daniel Grasmeder</p>
